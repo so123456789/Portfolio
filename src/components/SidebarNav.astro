@@ -1,0 +1,393 @@
+---
+import type { PortfolioCopy } from '../data/types';
+import { withBase } from '../utils/paths';
+import Icon from './Icon.astro';
+import LanguageToggle from './LanguageToggle.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  copy: PortfolioCopy;
+}
+
+const { copy } = Astro.props;
+const portraitSrc = withBase('images/image_SH.jpeg');
+const resumeUrl = withBase(copy.resumeModal.pdfFile);
+---
+
+<aside class="sidebar-rail">
+  <div class="rail-top">
+    <!-- Portrait & Live Co-op Status Pill -->
+    <div class="identity-media-row">
+      <div class="portrait-frame">
+        <img
+          src={portraitSrc}
+          alt={copy.hero.photoAlt}
+          width="84"
+          height="84"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          class="portrait-img"
+        />
+      </div>
+
+      <span class="status-pill" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{copy.hero.statusShort}</span>
+      </span>
+    </div>
+
+    <!-- Identity Header (Single H1 for the entire document) -->
+    <header class="identity-header">
+      <h1 class="identity-name">{copy.hero.name}</h1>
+      <p class="identity-role">{copy.hero.role}</p>
+      <p class="identity-meta mono">{copy.hero.eyebrow}</p>
+      <p class="identity-summary">{copy.hero.summary}</p>
+    </header>
+
+    <!-- Primary Resume CTAs -->
+    <div class="rail-ctas">
+      <button type="button" class="btn btn-primary" data-open-resume>
+        <Icon name="document" size={16} />
+        <span>{copy.hero.primaryCta}</span>
+      </button>
+      <a
+        href={resumeUrl}
+        download={copy.resumeModal.fileName}
+        class="btn btn-secondary"
+      >
+        <Icon name="download" size={16} />
+        <span>{copy.hero.downloadCta}</span>
+      </a>
+    </div>
+
+    <!-- Scroll-Spy Section Navigation (Desktop >= 1024px) -->
+    <nav class="rail-nav" aria-label={copy.nav.ariaLabel}>
+      {copy.nav.items.map((item, idx) => (
+        <a
+          href={item.href}
+          class="rail-nav-link"
+          data-spy-link={item.id}
+          aria-current={idx === 0 ? 'true' : undefined}
+        >
+          <span class="nav-indicator" aria-hidden="true"></span>
+          <span class="nav-idx mono">{item.index}</span>
+          <span class="nav-label">{item.label}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <!-- Bottom Utility Controls & Social Links -->
+  <div class="rail-bottom">
+    <div class="rail-controls">
+      <LanguageToggle locale={copy.locale} copy={copy.controls.language} />
+      <ThemeToggle copy={copy.controls.theme} variant="segmented" />
+    </div>
+
+    <div class="rail-socials" aria-label={copy.hero.socialsLabel}>
+      <a
+        href={copy.contact.links.mailto}
+        class="social-link"
+        aria-label={`${copy.contact.emailLabel}: ${copy.contact.links.email}`}
+      >
+        <Icon name="mail" size={17} />
+        <span class="sr-only">{copy.contact.emailLabel}</span>
+      </a>
+      <a
+        href={copy.contact.links.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label={copy.contact.linkedinLabel}
+      >
+        <Icon name="linkedin" size={17} />
+        <span class="sr-only">{copy.contact.linkedinLabel}</span>
+      </a>
+      <a
+        href={copy.contact.links.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label={copy.contact.githubLabel}
+      >
+        <Icon name="github" size={17} />
+        <span class="sr-only">{copy.contact.githubLabel}</span>
+      </a>
+      <span class="social-divider" aria-hidden="true"></span>
+      <a href={copy.contact.links.mailto} class="social-email mono">
+        {copy.contact.links.email}
+      </a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .sidebar-rail {
+    padding-top: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-rail {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-height: 100dvh;
+      overflow-y: auto;
+      padding-block: var(--space-12);
+      justify-content: space-between;
+      gap: var(--space-6);
+      scrollbar-width: thin;
+    }
+  }
+
+  .rail-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .identity-media-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .portrait-frame {
+    width: 4.75rem;
+    height: 4.75rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1.5px solid var(--border-strong);
+    background-color: var(--surface-low);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--primary) 10%, transparent),
+      var(--card-shadow);
+    flex-shrink: 0;
+  }
+
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 38%;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.78rem;
+    border-radius: var(--radius-full);
+    background-color: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: var(--success-ink);
+    font-size: 0.76rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .identity-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .identity-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 1.75rem + 1.4vw, 2.85rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+  }
+
+  .identity-role {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--primary);
+  }
+
+  .identity-meta {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .identity-summary {
+    padding-top: var(--space-1);
+    max-width: 42ch;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+    text-wrap: pretty;
+  }
+
+  .rail-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 639px) {
+    .rail-ctas .btn {
+      flex: 1 1 9.5rem;
+      min-height: 2.85rem;
+    }
+  }
+
+  /* Scroll-spy nav: desktop only */
+  .rail-nav {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-top: var(--space-2);
+    }
+  }
+
+  .rail-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.42rem 0.25rem;
+    width: fit-content;
+    border-radius: var(--radius-xs);
+    text-decoration: none;
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color var(--duration-fast) var(--ease-state);
+  }
+
+  .nav-indicator {
+    width: 1.65rem;
+    height: 1px;
+    background-color: var(--border-strong);
+    transition:
+      width var(--duration-med) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-state);
+  }
+
+  .nav-idx {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    opacity: 0.8;
+  }
+
+  .rail-nav-link:hover {
+    color: var(--ink);
+  }
+
+  .rail-nav-link:hover .nav-indicator {
+    width: 2.35rem;
+    background-color: var(--ink-secondary);
+  }
+
+  .rail-nav-link[aria-current='true'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .rail-nav-link[aria-current='true'] .nav-indicator {
+    width: 3rem;
+    height: 2px;
+    background-color: var(--primary);
+  }
+
+  .rail-nav-link[aria-current='true'] .nav-idx {
+    color: var(--primary);
+    opacity: 1;
+  }
+
+  /* Bottom bar inside left rail */
+  .rail-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .rail-controls {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .rail-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+  }
+
+  .rail-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-low);
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition:
+      color var(--duration-fast) var(--ease-state),
+      border-color var(--duration-fast) var(--ease-state),
+      background-color var(--duration-fast) var(--ease-state);
+  }
+
+  @media (max-width: 1023px), (pointer: coarse) {
+    .social-link {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+
+  .social-link:hover {
+    color: var(--primary);
+    border-color: var(--border-strong);
+    background-color: var(--surface);
+  }
+
+  .social-divider {
+    width: 1px;
+    height: 1.15rem;
+    background-color: var(--border);
+    margin-inline: var(--space-1);
+  }
+
+  .social-email {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-state);
+    overflow-wrap: anywhere;
+  }
+
+  .social-email:hover {
+    color: var(--primary);
+  }
+</style>

@@ -1,24 +1,43 @@
-# Souhayl Hersi Portfolio
+# Souhayl Hersi — Portfolio Hub
 
-A static professional portfolio for Souhayl Hersi, a Software Engineering student based in Ottawa, Ontario. The site presents four web projects and interactive prototypes.
+Bilingual (English / French) static portfolio hub built with **Astro 5** and **TypeScript**, deployed to GitHub Pages.
 
-## Run locally
+- **Live URL:** https://so123456789.github.io/SouhaylHersi_Portfolio/
+- **French Route:** https://so123456789.github.io/SouhaylHersi_Portfolio/fr/
 
-Serve the repository root with any static HTTP server, then open `index.html`. The dashboard uses JavaScript modules and should be tested over HTTP rather than opened directly with `file://`.
+## Project Structure
 
-For example, with Python installed:
+- `astro.config.mjs` — Static site configuration (`base`, `site`, `trailingSlash`, EN/FR i18n routing)
+- `public/` — Static assets served verbatim (`images/image_SH.jpeg`, `Souhayl_Hersi_Resume.pdf`, `favicon.svg`)
+- `src/pages/` — Astro pages (EN default locale at `/` and FR at `/fr/`)
+- `src/data/` — Strongly typed bilingual copy and flagship project definitions
+- `.github/workflows/deploy.yml` — GitHub Actions workflow building `dist/` and deploying to GitHub Pages
 
-```powershell
-py -m http.server 8000
+## Local Development
+
+```bash
+npm install      # Install dependencies
+npm run dev      # Start local dev server
+npm run check    # Run Astro & TypeScript diagnostics
+npm run build    # Build static site into dist/
+npm run preview  # Preview the production build locally
 ```
 
-Then visit `http://localhost:8000/`.
+## Adding Flagship Projects
 
-## Projects
+Project cards are driven by `src/data/projects.ts`. To add or publish a standalone flagship project, add or update an entry in the exported projects array with:
 
-- **ClipZ**: `clipz-booking-demo.html` is a barbershop website concept with a local-only appointment flow. Business details, prices, and availability are illustrative.
-- **FlipZ**: `flipz-memory-game.html` is a memory game with difficulty and theme selection, a timer, move tracking, and local audio effects.
-- **Linnea**: `linnea-storefront-demo.html` is a storefront interaction prototype with search, filters, cart controls, and a simulated checkout. Catalog details are illustrative; no orders or payments are processed.
-- **Canadian Food Price Watch**: English-French React dashboard for exploring grocery price data. The interface credits Statistics Canada Table 18-10-0245-01.
+- `id`: unique kebab-case identifier
+- `status`: `'live'` or `'in-development'`
+- `title`, `tagline`, `description`, `architectureFocus`: localized EN/FR strings
+- `stack`: array of primary technologies
+- `repoUrl` *(optional)*: link to the standalone GitHub repository
+- `liveUrl` *(optional)*: link to the deployed live application
 
-The project pages are demonstrations; sample business details are not real services. The repository contains the dashboard's built assets in `assets/`.
+## GitHub Pages Setup
+
+After merging changes into `main`, switch the repository's GitHub Pages publishing source to **GitHub Actions**:
+
+1. Open **Settings → Pages** in the GitHub repository.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Pushing to `main` (or running the **Deploy to GitHub Pages** workflow manually via `workflow_dispatch`) will build and deploy `dist/` automatically.

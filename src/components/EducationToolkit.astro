@@ -1,0 +1,223 @@
+---
+import type { PortfolioCopy } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  education: PortfolioCopy['education'];
+  toolkit: PortfolioCopy['toolkit'];
+}
+
+const { education, toolkit } = Astro.props;
+---
+
+<section id="toolkit" class="section-block" aria-labelledby="toolkit-heading">
+  <header class="section-header">
+    <div class="section-title-group">
+      <span class="section-index">{education.index}</span>
+      <h2 id="toolkit-heading" class="section-heading">{education.heading}</h2>
+    </div>
+  </header>
+
+  <p class="section-intro">{education.intro}</p>
+
+  <!-- Education & Community Grid -->
+  <div class="edu-grid">
+    {education.items.map((item, idx) => (
+      <article class:list={['edu-card', { 'is-featured': idx === 0 }]}>
+        <div class="edu-top">
+          <div class="edu-heading-row">
+            <Icon name="graduation" size={16} class="edu-icon" />
+            <span class="mono edu-period">{item.period}</span>
+          </div>
+          <h3 class="edu-title">{item.title}</h3>
+          <p class="edu-institution">{item.institution}</p>
+        </div>
+        <p class="edu-details">{item.details}</p>
+        <div class="edu-tags">
+          {item.tags.map((tag) => (
+            <span class="chip">{tag}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- Technical Toolkit Grouped Grid -->
+  <div class="toolkit-subheading-row">
+    <Icon name="code" size={17} class="toolkit-icon" />
+    <h3 class="toolkit-subheading">{toolkit.heading}</h3>
+  </div>
+  <p class="section-intro toolkit-intro">{toolkit.intro}</p>
+
+  <div class="toolkit-grid">
+    {toolkit.groups.map((group) => (
+      <article class="toolkit-card">
+        <h4 class="toolkit-group-label mono">{group.label}</h4>
+        <ul class="toolkit-list">
+          {group.items.map((skill) => (
+            <li class="chip">{skill}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .edu-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .edu-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .edu-card.is-featured {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .edu-card {
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-low);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-3);
+    transition:
+      border-color var(--duration-fast) var(--ease-state),
+      background-color var(--duration-fast) var(--ease-state);
+  }
+
+  .edu-card:hover {
+    border-color: var(--border-strong);
+    background-color: var(--surface);
+  }
+
+  .edu-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .edu-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-bottom: 0.25rem;
+  }
+
+  .edu-icon {
+    color: var(--primary);
+  }
+
+  .edu-period {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .edu-title {
+    font-family: var(--font-display);
+    font-size: 1.04rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .edu-institution {
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: var(--primary);
+  }
+
+  .edu-details {
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: var(--ink-secondary);
+    text-wrap: pretty;
+  }
+
+  .edu-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding-top: var(--space-1);
+  }
+
+  .toolkit-subheading-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-top: var(--space-3);
+  }
+
+  .toolkit-icon {
+    color: var(--primary);
+  }
+
+  .toolkit-subheading {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .toolkit-intro {
+    margin-top: calc(var(--space-3) * -1);
+  }
+
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .toolkit-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .toolkit-card {
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-low);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    transition:
+      border-color var(--duration-fast) var(--ease-state),
+      background-color var(--duration-fast) var(--ease-state);
+  }
+
+  .toolkit-card:hover {
+    border-color: var(--border-strong);
+    background-color: var(--surface);
+  }
+
+  .toolkit-group-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  .toolkit-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+</style>

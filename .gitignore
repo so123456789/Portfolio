@@ -1,0 +1,12 @@
+# Build & Astro output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env*
+
+# macOS metadata
+.DS_Store

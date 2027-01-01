@@ -253,6 +253,10 @@ export const fr: PortfolioCopy = {
     fallbackTitle: 'Aperçu PDF intégré indisponible',
     fallbackMessage:
       'Votre navigateur ne peut pas afficher ce PDF directement ici. Utilisez les boutons Ouvrir dans un nouvel onglet ou Télécharger le PDF ci-dessus.',
+    mobileCardTitle: 'Consulter le CV complet sur mobile',
+    mobileCardDescription:
+      'Safari sur iOS et Chrome sur Android affichent les PDF multipages de façon optimale dans leur lecteur natif (zoom et défilement fluides).',
+    openNativeLabel: 'Ouvrir le PDF dans le lecteur natif',
     iframeTitle: 'Visionneuse PDF du CV de Souhayl Hersi',
     fileName: 'Souhayl_Hersi_Resume.pdf',
     pdfFile: 'Souhayl_Hersi_Resume.pdf',

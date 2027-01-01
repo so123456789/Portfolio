@@ -317,6 +317,12 @@ a {
   color: inherit;
 }
 
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -339,7 +345,9 @@ a {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding-inline: var(--space-5);
+  padding-inline:
+    max(var(--space-4), env(safe-area-inset-left))
+    max(var(--space-4), env(safe-area-inset-right));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-10);
@@ -348,13 +356,17 @@ a {
 
 @media (min-width: 640px) {
   .page-shell {
-    padding-inline: var(--space-8);
+    padding-inline:
+      max(var(--space-8), env(safe-area-inset-left))
+      max(var(--space-8), env(safe-area-inset-right));
   }
 }
 
 @media (min-width: 1024px) {
   .page-shell {
-    padding-inline: var(--space-12);
+    padding-inline:
+      max(var(--space-12), env(safe-area-inset-left))
+      max(var(--space-12), env(safe-area-inset-right));
     grid-template-columns: minmax(360px, var(--rail-width)) minmax(0, 1fr);
     gap: var(--space-12);
   }
@@ -368,7 +380,7 @@ a {
 
 .main-column {
   padding-top: 0;
-  padding-bottom: var(--space-16);
+  padding-bottom: max(var(--space-16), calc(var(--space-12) + env(safe-area-inset-bottom)));
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
@@ -388,7 +400,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 8.25rem;
 }
 
 @media (min-width: 1024px) {
@@ -469,6 +481,12 @@ a {
     border-color var(--duration-fast) var(--ease-state),
     color var(--duration-fast) var(--ease-state),
     transform var(--duration-fast) var(--ease-out);
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+  .btn {
+    min-height: 2.75rem;
+  }
 }
 
 .btn:active {
@@ -559,12 +577,17 @@ a {
   }
 }
 
+/* Prevent iOS/Android rubber-band scrolling behind open resume modal */
+body:has(dialog.resume-dialog[open]) {
+  overflow: hidden;
+}
+
 /* Native Modal <dialog> with @starting-style + allow-discrete + scroll containment */
 dialog.resume-dialog {
-  width: min(94vw, 960px);
+  width: min(calc(100vw - 1.25rem - env(safe-area-inset-left) - env(safe-area-inset-right)), 960px);
   max-width: none;
-  max-height: min(90vh, 920px);
-  max-height: min(90dvh, 920px);
+  max-height: min(calc(100vh - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 920px);
+  max-height: min(calc(100dvh - 1.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 920px);
   padding: 0;
   margin: auto;
   border-radius: var(--radius-lg);

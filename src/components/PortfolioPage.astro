@@ -251,14 +251,22 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       });
     });
 
-    // Native <dialog> Resume PDF Viewer (lazy <iframe> avoids blank <object> bugs in Edge/Firefox/Safari)
+    // Native <dialog> Resume PDF Viewer
+    // On desktop/fine-pointer devices, lazy-load <iframe>; on mobile/coarse-pointer (iOS/Android),
+    // skip setting iframe.src so phones use the dedicated native PDF launcher card.
     const dialog = document.getElementById('resume-dialog') as HTMLDialogElement | null;
     const pdfFrame = document.getElementById('resume-pdf-frame') as HTMLIFrameElement | null;
+    const mobilePdfMq = window.matchMedia('(max-width: 767px), (pointer: coarse)');
 
     if (dialog) {
       document.querySelectorAll<HTMLElement>('[data-open-resume]').forEach((trigger) => {
         trigger.addEventListener('click', () => {
-          if (pdfFrame && !pdfFrame.getAttribute('src') && pdfFrame.dataset.pdfSrc) {
+          if (
+            pdfFrame &&
+            !mobilePdfMq.matches &&
+            !pdfFrame.getAttribute('src') &&
+            pdfFrame.dataset.pdfSrc
+          ) {
             pdfFrame.src = pdfFrame.dataset.pdfSrc;
           }
           if (!dialog.open) {
@@ -293,16 +301,32 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       }
     }
 
-    // IntersectionObserver scroll-spy for desktop sidebar nav
+    // IntersectionObserver scroll-spy for desktop sidebar nav & mobile section-pill strip
     const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]'));
-    const sections = spyLinks
-      .map((link) => document.getElementById(link.dataset.spyLink ?? ''))
+    const mobileNavContainer = document.querySelector<HTMLElement>('[data-mobile-nav]');
+    const sectionIds = Array.from(
+      new Set(spyLinks.map((link) => link.dataset.spyLink ?? '').filter(Boolean))
+    );
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
+    const prefersReducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function scrollActiveMobilePill(link: HTMLAnchorElement) {
+      if (!mobileNavContainer || !mobileNavContainer.contains(link)) return;
+      const targetLeft =
+        link.offsetLeft - mobileNavContainer.clientWidth / 2 + link.offsetWidth / 2;
+      mobileNavContainer.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: prefersReducedMotionMq.matches ? 'auto' : 'smooth',
+      });
+    }
 
     function setActiveLink(id: string) {
       spyLinks.forEach((link) => {
         if (link.dataset.spyLink === id) {
           link.setAttribute('aria-current', 'true');
+          scrollActiveMobilePill(link);
         } else {
           link.removeAttribute('aria-current');
         }
@@ -478,6 +502,13 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
+  }
+
+  @media (max-width: 639px) {
+    .contact-ctas .btn {
+      flex: 1 1 9.5rem;
+      min-height: 2.85rem;
+    }
   }
 
   .contact-links-row {

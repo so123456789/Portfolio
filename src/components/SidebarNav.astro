@@ -238,6 +238,13 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     gap: var(--space-3);
   }
 
+  @media (max-width: 639px) {
+    .rail-ctas .btn {
+      flex: 1 1 9.5rem;
+      min-height: 2.85rem;
+    }
+  }
+
   /* Scroll-spy nav: desktop only */
   .rail-nav {
     display: none;
@@ -339,8 +346,8 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.15rem;
-    height: 2.15rem;
+    width: 2.3rem;
+    height: 2.3rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
     background-color: var(--surface-low);
@@ -350,6 +357,13 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       color var(--duration-fast) var(--ease-state),
       border-color var(--duration-fast) var(--ease-state),
       background-color var(--duration-fast) var(--ease-state);
+  }
+
+  @media (max-width: 1023px), (pointer: coarse) {
+    .social-link {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
   }
 
   .social-link:hover {

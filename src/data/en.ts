@@ -253,6 +253,10 @@ export const en: PortfolioCopy = {
     fallbackTitle: 'Inline PDF preview unavailable',
     fallbackMessage:
       'Your browser cannot display an embedded PDF here. Use the Open in new tab or Download PDF buttons above to view the resume.',
+    mobileCardTitle: 'View full resume on mobile',
+    mobileCardDescription:
+      'iOS Safari and Android Chrome render multi-page PDFs best in their native viewer with smooth pinch-to-zoom and scrolling.',
+    openNativeLabel: 'Open PDF in Native Viewer',
     iframeTitle: 'Souhayl Hersi resume PDF viewer',
     fileName: 'Souhayl_Hersi_Resume.pdf',
     pdfFile: 'Souhayl_Hersi_Resume.pdf',

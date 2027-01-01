@@ -181,6 +181,9 @@ export interface PortfolioCopy {
     downloadLabel: string;
     fallbackTitle: string;
     fallbackMessage: string;
+    mobileCardTitle: string;
+    mobileCardDescription: string;
+    openNativeLabel: string;
     iframeTitle: string;
     fileName: string;
     pdfFile: string;

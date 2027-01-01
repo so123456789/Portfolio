@@ -6,7 +6,7 @@ export const en: PortfolioCopy = {
   meta: {
     title: 'Souhayl Hersi — Software Developer Co-op & uOttawa SWE',
     description:
-      'Bilingual (EN/FR) portfolio of Souhayl Hersi — Software Developer Co-op at Transport Canada & uOttawa Software Engineering student (.NET 8, C#, PostgreSQL).',
+      'Bilingual (EN/FR) portfolio of Souhayl Hersi — Software Developer Co-op at Transport Canada & uOttawa Software Engineering student (.NET 10, C#, PostgreSQL).',
     ogImageAlt:
       'Souhayl Hersi — Software Developer Co-op at Transport Canada and Software Engineering student at the University of Ottawa',
   },
@@ -46,7 +46,7 @@ export const en: PortfolioCopy = {
     location: 'Ottawa, ON',
     statusShort: 'Software Developer Co-op · Transport Canada',
     summary:
-      'Shipping production .NET 8, ASP.NET Core, Blazor, and PostgreSQL features—focused on legacy modernization, data integrity, and automated testing.',
+      'Shipping production .NET 10, ASP.NET Core, Blazor, and PostgreSQL features—focused on legacy modernization, data integrity, and automated testing.',
     availability: 'Currently at Transport Canada · Open to future co-op opportunities',
     primaryCta: 'View Resume',
     downloadCta: 'Download PDF',
@@ -61,7 +61,7 @@ export const en: PortfolioCopy = {
     heading: 'About',
     lead: 'Building reliable, testable software across federal system modernization and full-stack web engineering.',
     paragraphs: [
-      'I’m a Software Engineering student at the University of Ottawa (BASc, Expected Winter 2029) and a Software Developer Co-op at Transport Canada, Government of Canada. Day to day, I ship features and bug fixes on a .NET 8 vessel registration platform built with C#, ASP.NET Core, Blazor, and PostgreSQL.',
+      'I’m a Software Engineering student at the University of Ottawa (BASc, Expected Winter 2029) and a Software Developer Co-op at Transport Canada, Government of Canada. Day to day, I ship features and bug fixes on a .NET 10 vessel registration platform built with C#, ASP.NET Core, Blazor, and PostgreSQL.',
       'My engineering focus is root-cause debugging across UI and database layers, legacy data migration, automated verification with xUnit/bUnit and end-to-end tests, and Agile delivery in Azure DevOps. Previously, I collected and validated federal census records across 100+ assignments at Statistics Canada and led youth robotics and coding activities at the Canada Science and Technology Museum.',
       'Trilingual—fluent in English and French, and a Somali speaker—I collaborate seamlessly across bilingual Canadian engineering teams. Below is my work experience, technical toolkit, and dedicated slots for upcoming standalone full-stack builds.',
     ],
@@ -108,14 +108,14 @@ export const en: PortfolioCopy = {
         period: 'Sept 2026 – Present',
         isCurrent: true,
         summary:
-          'Modernizing a legacy Government of Canada vessel registration platform on .NET 8 with C#, ASP.NET Core, Blazor, and PostgreSQL.',
+          'Modernizing a legacy Government of Canada vessel registration platform on .NET 10 with C#, ASP.NET Core, Blazor, and PostgreSQL.',
         highlights: [
-          'Shipped features and bug fixes for a .NET 8 vessel registration platform (C#, ASP.NET Core, Blazor), modernizing a legacy Government of Canada system and supporting registration and certificate data migration.',
+          'Shipped features and bug fixes for a .NET 10 vessel registration platform (C#, ASP.NET Core, Blazor), modernizing a legacy Government of Canada system and supporting registration and certificate data migration.',
           'Diagnosed production and customer-reported issues across UI components, backend services, and integrations using logs, breakpoints, and PostgreSQL queries to validate data and workflow state.',
           'Strengthened validation, error handling, and workflow state transitions, verifying changes with xUnit/bUnit and end-to-end tests to reduce regression risk before release.',
           'Collaborated with developers, business analysts, and testers in Agile sprints to review legacy code and refine requirements, managing work items and pull request reviews in Azure DevOps.',
         ],
-        tags: ['C#', '.NET 8', 'ASP.NET Core', 'Blazor', 'PostgreSQL', 'xUnit / bUnit', 'Azure DevOps'],
+        tags: ['C#', '.NET 10', 'ASP.NET Core', 'Blazor', 'PostgreSQL', 'xUnit / bUnit', 'Azure DevOps'],
       },
       {
         id: 'statistics-canada',
@@ -196,7 +196,7 @@ export const en: PortfolioCopy = {
         id: 'frameworks-data',
         label: 'Frameworks & Data',
         items: [
-          '.NET 8',
+          '.NET 10',
           'ASP.NET Core',
           'Blazor',
           'React',

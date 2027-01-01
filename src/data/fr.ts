@@ -6,7 +6,7 @@ export const fr: PortfolioCopy = {
   meta: {
     title: 'Souhayl Hersi — Développeur logiciel coop · Génie logiciel uOttawa',
     description:
-      'Portfolio bilingue (FR/EN) de Souhayl Hersi — développeur coop à Transports Canada et étudiant en génie logiciel à uOttawa (.NET 8, C#, PostgreSQL).',
+      'Portfolio bilingue (FR/EN) de Souhayl Hersi — développeur coop à Transports Canada et étudiant en génie logiciel à uOttawa (.NET 10, C#, PostgreSQL).',
     ogImageAlt:
       'Souhayl Hersi — Développeur logiciel coop à Transports Canada et étudiant en génie logiciel à l’Université d’Ottawa',
   },
@@ -46,7 +46,7 @@ export const fr: PortfolioCopy = {
     location: 'Ottawa, ON',
     statusShort: 'Développeur logiciel coop · Transports Canada',
     summary:
-      'Développement de fonctionnalités .NET 8, ASP.NET Core, Blazor et PostgreSQL, axé sur la modernisation, l’intégrité des données et les tests automatisés.',
+      'Développement de fonctionnalités .NET 10, ASP.NET Core, Blazor et PostgreSQL, axé sur la modernisation, l’intégrité des données et les tests automatisés.',
     availability: 'Actuellement à Transports Canada · Ouvert aux prochains stages coop',
     primaryCta: 'Consulter le CV',
     downloadCta: 'Télécharger le PDF',
@@ -61,7 +61,7 @@ export const fr: PortfolioCopy = {
     heading: 'À propos',
     lead: 'Concevoir des logiciels fiables et testables, de la modernisation des systèmes fédéraux au développement web full-stack.',
     paragraphs: [
-      'J’étudie le génie logiciel à l’Université d’Ottawa (B.Sc.A., diplôme prévu à l’hiver 2029) et je travaille comme stagiaire en développement logiciel (coop) à Transports Canada, gouvernement du Canada. Au quotidien, je livre des fonctionnalités et des correctifs sur une plateforme .NET 8 d’immatriculation des bâtiments bâtie avec C#, ASP.NET Core, Blazor et PostgreSQL.',
+      'J’étudie le génie logiciel à l’Université d’Ottawa (B.Sc.A., diplôme prévu à l’hiver 2029) et je travaille comme stagiaire en développement logiciel (coop) à Transports Canada, gouvernement du Canada. Au quotidien, je livre des fonctionnalités et des correctifs sur une plateforme .NET 10 d’immatriculation des bâtiments bâtie avec C#, ASP.NET Core, Blazor et PostgreSQL.',
       'Mon approche privilégie le diagnostic à la source entre l’interface et la base de données, la migration soignée des données, la validation automatisée avec xUnit/bUnit et les tests de bout en bout, ainsi que la livraison Agile dans Azure DevOps. Auparavant, j’ai recueilli et validé plus de 100 dossiers du recensement fédéral à Statistique Canada et animé des activités de robotique et de programmation au Musée des sciences et de la technologie du Canada.',
       'Trilingue — maîtrise du français et de l’anglais, et locuteur du somali —, je collabore aisément au sein d’équipes d’ingénierie bilingues au Canada. Voici mon parcours, mes outils techniques et les emplacements dédiés à mes prochains projets full-stack indépendants.',
     ],
@@ -109,14 +109,14 @@ export const fr: PortfolioCopy = {
         period: 'Sept. 2026 – aujourd’hui',
         isCurrent: true,
         summary:
-          'Modernisation d’une plateforme fédérale existante d’immatriculation des bâtiments sur .NET 8 avec C#, ASP.NET Core, Blazor et PostgreSQL.',
+          'Modernisation d’une plateforme fédérale existante d’immatriculation des bâtiments sur .NET 10 avec C#, ASP.NET Core, Blazor et PostgreSQL.',
         highlights: [
-          'Livraison de fonctionnalités et de correctifs sur une plateforme .NET 8 d’immatriculation des bâtiments (C#, ASP.NET Core, Blazor), en appui à la modernisation d’un système fédéral existant et à la migration des données d’immatriculation et de certificats.',
+          'Livraison de fonctionnalités et de correctifs sur une plateforme .NET 10 d’immatriculation des bâtiments (C#, ASP.NET Core, Blazor), en appui à la modernisation d’un système fédéral existant et à la migration des données d’immatriculation et de certificats.',
           'Diagnostic d’anomalies signalées en production et par les usagers dans l’interface, les services back-end et les intégrations (journaux, points d’arrêt et requêtes PostgreSQL) afin de valider les données et l’état des flux de travail.',
           'Renforcement de la validation, de la gestion des erreurs et des transitions d’état des flux de travail, validé par des tests xUnit/bUnit et des tests de bout en bout afin de réduire les risques de régression.',
           'Collaboration avec des développeurs, analystes d’affaires et testeurs en sprints Agile pour revoir le code existant et préciser les exigences, avec suivi des tâches et revues de demandes de fusion (pull requests) dans Azure DevOps.',
         ],
-        tags: ['C#', '.NET 8', 'ASP.NET Core', 'Blazor', 'PostgreSQL', 'xUnit / bUnit', 'Azure DevOps'],
+        tags: ['C#', '.NET 10', 'ASP.NET Core', 'Blazor', 'PostgreSQL', 'xUnit / bUnit', 'Azure DevOps'],
       },
       {
         id: 'statistics-canada',
@@ -197,7 +197,7 @@ export const fr: PortfolioCopy = {
         id: 'frameworks-data',
         label: 'Frameworks et données',
         items: [
-          '.NET 8',
+          '.NET 10',
           'ASP.NET Core',
           'Blazor',
           'React',

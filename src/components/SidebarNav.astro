@@ -22,8 +22,8 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       <div class="portrait-frame">
         <Picture
           src={portrait}
-          widths={[96, 160, 240]}
-          sizes="(max-width: 639px) 60px, 76px"
+          widths={[128, 192, 256, 384]}
+          sizes="(max-width: 639px) 88px, 128px"
           formats={['avif', 'webp']}
           fallbackFormat="jpeg"
           quality={82}
@@ -170,9 +170,9 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       min-height: 100dvh;
       max-height: 100dvh;
       overflow-y: auto;
-      padding-block: var(--space-12);
+      padding-block: var(--space-10) var(--space-8);
       justify-content: space-between;
-      gap: var(--space-6);
+      gap: var(--space-5);
       scrollbar-width: thin;
     }
   }
@@ -189,6 +189,12 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     }
   }
 
+  @media (min-width: 1024px) {
+    .rail-top {
+      gap: var(--space-5);
+    }
+  }
+
   .identity-media-row {
     display: flex;
     flex-wrap: wrap;
@@ -198,8 +204,8 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
 
   .portrait-frame {
     position: relative;
-    width: 3.75rem;
-    height: 3.75rem;
+    width: 5.5rem;
+    height: 5.5rem;
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--border-strong) 72%, var(--border));
@@ -212,8 +218,9 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
 
   @media (min-width: 640px) {
     .portrait-frame {
-      width: 4.75rem;
-      height: 4.75rem;
+      width: 8rem;
+      height: 8rem;
+      border-radius: var(--radius-xl);
     }
   }
 
@@ -254,6 +261,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
+    max-width: 100%;
     padding: 0.35rem 0.78rem;
     border-radius: var(--radius-full);
     background-color: var(--success-bg);

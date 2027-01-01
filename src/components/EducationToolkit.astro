@@ -11,19 +11,19 @@ const { education, toolkit } = Astro.props;
 ---
 
 <section id="toolkit" class="section-block" aria-labelledby="toolkit-heading">
-  <header class="section-header">
+  <header class="section-header" data-reveal>
     <div class="section-title-group">
       <span class="section-index">{education.index}</span>
       <h2 id="toolkit-heading" class="section-heading">{education.heading}</h2>
     </div>
   </header>
 
-  <p class="section-intro">{education.intro}</p>
+  <p class="section-intro" data-reveal>{education.intro}</p>
 
   <!-- Education & Community Grid -->
   <div class="edu-grid">
     {education.items.map((item, idx) => (
-      <article class:list={['edu-card', { 'is-featured': idx === 0 }]}>
+      <article class:list={['edu-card', { 'is-featured': idx === 0 }]} data-reveal>
         <div class="edu-top">
           <div class="edu-heading-row">
             <Icon name="graduation" size={16} class="edu-icon" />
@@ -43,15 +43,15 @@ const { education, toolkit } = Astro.props;
   </div>
 
   <!-- Technical Toolkit Grouped Grid -->
-  <div class="toolkit-subheading-row">
+  <div class="toolkit-subheading-row" data-reveal>
     <Icon name="code" size={17} class="toolkit-icon" />
     <h3 class="toolkit-subheading">{toolkit.heading}</h3>
   </div>
-  <p class="section-intro toolkit-intro">{toolkit.intro}</p>
+  <p class="section-intro toolkit-intro" data-reveal>{toolkit.intro}</p>
 
   <div class="toolkit-grid">
     {toolkit.groups.map((group) => (
-      <article class="toolkit-card">
+      <article class="toolkit-card" data-reveal>
         <h4 class="toolkit-group-label mono">{group.label}</h4>
         <ul class="toolkit-list">
           {group.items.map((skill) => (
@@ -90,14 +90,11 @@ const { education, toolkit } = Astro.props;
     flex-direction: column;
     justify-content: space-between;
     gap: var(--space-3);
-    transition:
-      border-color var(--duration-fast) var(--ease-state),
-      background-color var(--duration-fast) var(--ease-state);
+    transition: border-color var(--duration-fast) var(--ease-state);
   }
 
   .edu-card:hover {
-    border-color: var(--border-strong);
-    background-color: var(--surface);
+    border-color: color-mix(in srgb, var(--primary) 32%, var(--border-strong));
   }
 
   .edu-top {
@@ -171,7 +168,7 @@ const { education, toolkit } = Astro.props;
   }
 
   .toolkit-intro {
-    margin-top: calc(var(--space-3) * -1);
+    margin-top: calc(var(--space-2) * -1);
   }
 
   .toolkit-grid {
@@ -195,14 +192,11 @@ const { education, toolkit } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    transition:
-      border-color var(--duration-fast) var(--ease-state),
-      background-color var(--duration-fast) var(--ease-state);
+    transition: border-color var(--duration-fast) var(--ease-state);
   }
 
   .toolkit-card:hover {
-    border-color: var(--border-strong);
-    background-color: var(--surface);
+    border-color: color-mix(in srgb, var(--primary) 32%, var(--border-strong));
   }
 
   .toolkit-group-label {

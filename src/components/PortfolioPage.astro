@@ -32,8 +32,8 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
   <div class="page-shell">
     <SidebarNav copy={copy} />
 
-    <main id="main-content" class="main-column">
-      <!-- 01 — About -->
+    <main id="main-content" class="main-column" tabindex="-1">
+      <!-- 01 — About (never reveal-gated so LCP stays immediately visible) -->
       <section id="about" class="section-block" aria-labelledby="about-heading">
         <header class="section-header">
           <div class="section-title-group">
@@ -69,23 +69,29 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       <!-- 04 — Education & Technical Toolkit -->
       <EducationToolkit education={copy.education} toolkit={copy.toolkit} />
 
-      <!-- 05 — Resume & Contact Footer -->
+      <!-- 05 — Resume & Contact -->
       <section id="resume" class="section-block contact-section" aria-labelledby="resume-heading">
-        <header class="section-header">
+        <header class="section-header" data-reveal>
           <div class="section-title-group">
             <span class="section-index">{copy.contact.index}</span>
             <h2 id="resume-heading" class="section-heading">{copy.contact.heading}</h2>
           </div>
         </header>
 
-        <div class="contact-card">
+        <div class="contact-card" data-reveal>
           <div class="contact-copy">
             <h3 class="contact-title">{copy.contact.cardTitle}</h3>
             <p class="contact-intro">{copy.contact.intro}</p>
           </div>
 
           <div class="contact-ctas">
-            <button type="button" class="btn btn-primary" data-open-resume>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-open-resume
+              aria-haspopup="dialog"
+              aria-controls="resume-dialog"
+            >
               <Icon name="document" size={16} />
               <span>{copy.hero.primaryCta}</span>
             </button>
@@ -97,10 +103,21 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
               <Icon name="download" size={16} />
               <span>{copy.hero.downloadCta}</span>
             </a>
-            <a href={copy.contact.links.mailto} class="btn btn-ghost">
-              <Icon name="mail" size={16} />
-              <span>{copy.hero.secondaryCta}</span>
-            </a>
+            <button
+              type="button"
+              class="btn btn-ghost contact-copy-btn"
+              data-copy-email={copy.contact.links.email}
+              data-copied-toast={copy.contact.emailCopiedToast}
+              data-failed-toast={copy.contact.emailCopyFailedToast}
+            >
+              <span class="copy-icon-default" aria-hidden="true">
+                <Icon name="copy" size={15} />
+              </span>
+              <span class="copy-icon-success" aria-hidden="true">
+                <Icon name="check" size={15} />
+              </span>
+              <span>{copy.contact.copyEmailLabel}</span>
+            </button>
           </div>
 
           <div class="contact-links-row">
@@ -130,21 +147,24 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
             </a>
           </div>
         </div>
-
-        <footer class="site-footer">
-          <div class="footer-left">
-            <span class="mono">{copy.footer.copyright}</span>
-            <span class="contact-dot" aria-hidden="true">·</span>
-            <span>{copy.footer.builtWith}</span>
-          </div>
-          <a href="#top" class="back-to-top mono">
-            <span>{copy.footer.backToTop}</span>
-            <Icon name="arrowUp" size={13} />
-          </a>
-        </footer>
       </section>
     </main>
+
+    <!-- Top-level contentinfo landmark (aligned under right column on desktop) -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span class="mono">{copy.footer.copyright}</span>
+        <span class="contact-dot" aria-hidden="true">·</span>
+        <span>{copy.footer.builtWith}</span>
+      </div>
+      <a href="#top" class="back-to-top mono">
+        <span>{copy.footer.backToTop}</span>
+        <Icon name="arrowUp" size={13} />
+      </a>
+    </footer>
   </div>
+
+  <div class="toast mono" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
 
   <ResumeModal copy={copy.resumeModal} />
 
@@ -153,10 +173,10 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     const root = document.documentElement;
     const csMeta = document.querySelector('meta[name="color-scheme"]');
     const tcMeta = document.querySelector('meta[name="theme-color"]');
-    const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+    const lightMq = window.matchMedia('(prefers-color-scheme: light)');
 
     function getSystemTheme(): 'light' | 'dark' {
-      return darkMq.matches ? 'dark' : 'light';
+      return lightMq.matches ? 'light' : 'dark';
     }
 
     function getActiveTheme(): 'light' | 'dark' {
@@ -171,9 +191,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
         btn.setAttribute('aria-pressed', String(isCurrent));
       });
       document.querySelectorAll<HTMLButtonElement>('[data-theme-cycle]').forEach((btn) => {
-        const isDark = theme === 'dark';
-        btn.setAttribute('aria-pressed', String(isDark));
-        const nextLabel = isDark ? btn.dataset.labelToLight : btn.dataset.labelToDark;
+        const nextLabel = theme === 'dark' ? btn.dataset.labelToLight : btn.dataset.labelToDark;
         if (nextLabel) btn.setAttribute('aria-label', nextLabel);
       });
     }
@@ -181,7 +199,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     function applyTheme(theme: 'light' | 'dark', persist = true) {
       root.setAttribute('data-theme', theme);
       if (csMeta) csMeta.setAttribute('content', theme);
-      if (tcMeta) tcMeta.setAttribute('content', theme === 'dark' ? '#010F20' : '#F8F9FF');
+      if (tcMeta) tcMeta.setAttribute('content', theme === 'dark' ? '#010F20' : '#F4F7FC');
       syncThemeControls(theme);
 
       if (persist) {
@@ -223,14 +241,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       applyTheme(getSystemTheme(), false);
     };
 
-    if (typeof darkMq.addEventListener === 'function') {
-      darkMq.addEventListener('change', handleSystemSchemeChange);
-    } else {
-      const legacyMq = darkMq as MediaQueryList & {
-        addListener?: (cb: (e: MediaQueryListEvent) => void) => void;
-      };
-      legacyMq.addListener?.(handleSystemSchemeChange);
-    }
+    lightMq.addEventListener('change', handleSystemSchemeChange);
 
     window.addEventListener('storage', (event) => {
       if (event.key !== STORAGE_KEY) return;
@@ -252,16 +263,84 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       });
     });
 
-    // Native <dialog> Resume PDF Viewer
-    // On desktop/fine-pointer devices, lazy-load <iframe>; on mobile/coarse-pointer (iOS/Android),
-    // skip setting iframe.src so phones use the dedicated native PDF launcher card.
+    // One-click Copy Email with accessible live toast
+    const toastEl = document.querySelector<HTMLElement>('[data-toast]');
+    let toastTimer: number | undefined;
+
+    function showToast(message: string) {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add('is-visible');
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toastEl.classList.remove('is-visible');
+      }, 2200);
+    }
+
+    async function copyText(text: string): Promise<boolean> {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          // Fall through to execCommand fallback
+        }
+      }
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const cmd = Reflect.get(document, 'execCommand');
+        const ok = typeof cmd === 'function' ? Boolean(cmd.call(document, 'copy')) : false;
+        document.body.removeChild(textarea);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+      let resetTimer: number | undefined;
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.copyEmail ?? '';
+        if (!email) return;
+        const ok = await copyText(email);
+        if (ok) {
+          btn.classList.add('is-copied');
+          showToast(btn.dataset.copiedToast ?? 'Email copied');
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            btn.classList.remove('is-copied');
+          }, 2000);
+        } else {
+          showToast(btn.dataset.failedToast ?? email);
+        }
+      });
+    });
+
+    // Native <dialog> Resume PDF Viewer with focus restore & loading state
     const dialog = document.getElementById('resume-dialog') as HTMLDialogElement | null;
     const pdfFrame = document.getElementById('resume-pdf-frame') as HTMLIFrameElement | null;
+    const pdfContainer = document.querySelector<HTMLElement>('[data-pdf-container]');
     const mobilePdfMq = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+    let lastResumeTrigger: HTMLElement | null = null;
+
+    if (pdfFrame && pdfContainer) {
+      pdfFrame.addEventListener('load', () => {
+        if (pdfFrame.getAttribute('src')) {
+          pdfContainer.classList.add('is-loaded');
+        }
+      });
+    }
 
     if (dialog) {
       document.querySelectorAll<HTMLElement>('[data-open-resume]').forEach((trigger) => {
         trigger.addEventListener('click', () => {
+          lastResumeTrigger = trigger;
           if (
             pdfFrame &&
             !mobilePdfMq.matches &&
@@ -278,6 +357,9 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
 
       dialog.addEventListener('close', () => {
         dialog.returnValue = '';
+        if (lastResumeTrigger && lastResumeTrigger.isConnected) {
+          lastResumeTrigger.focus();
+        }
       });
 
       // Fallback light-dismiss for Safari (which lacks closedby="any")
@@ -312,9 +394,16 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     const prefersReducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeSpyId = sectionIds[0] ?? '';
 
     function scrollActiveMobilePill(link: HTMLAnchorElement) {
-      if (!mobileNavContainer || !mobileNavContainer.contains(link)) return;
+      if (
+        !mobileNavContainer ||
+        mobileNavContainer.offsetParent === null ||
+        !mobileNavContainer.contains(link)
+      ) {
+        return;
+      }
       const targetLeft =
         link.offsetLeft - mobileNavContainer.clientWidth / 2 + link.offsetWidth / 2;
       mobileNavContainer.scrollTo({
@@ -324,9 +413,11 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     }
 
     function setActiveLink(id: string) {
+      if (!id || id === activeSpyId) return;
+      activeSpyId = id;
       spyLinks.forEach((link) => {
         if (link.dataset.spyLink === id) {
-          link.setAttribute('aria-current', 'true');
+          link.setAttribute('aria-current', 'location');
           scrollActiveMobilePill(link);
         } else {
           link.removeAttribute('aria-current');
@@ -336,7 +427,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
 
     if (sections.length > 0 && 'IntersectionObserver' in window) {
       const ratios = new Map<string, number>();
-      const observer = new IntersectionObserver(
+      const spyObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
@@ -357,7 +448,26 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
         }
       );
 
-      sections.forEach((section) => observer.observe(section));
+      sections.forEach((section) => spyObserver.observe(section));
+
+      // Bottom-of-page fallback so the final section always activates on tall viewports
+      let scrollTicking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          window.requestAnimationFrame(() => {
+            const scrollBottom = window.scrollY + window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            if (docHeight - scrollBottom <= 48 && sectionIds.length > 0) {
+              setActiveLink(sectionIds[sectionIds.length - 1]);
+            }
+            scrollTicking = false;
+          });
+        },
+        { passive: true }
+      );
     }
 
     spyLinks.forEach((link) => {
@@ -367,13 +477,40 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       });
     });
 
-    // Subtle desktop ambient pointer-reactive radial glow
+    // Progressive compositor-only below-the-fold scroll reveals (LCP-safe & motion-safe)
+    const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (
+      revealEls.length > 0 &&
+      !prefersReducedMotionMq.matches &&
+      'IntersectionObserver' in window
+    ) {
+      root.classList.add('reveal-ready');
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          rootMargin: '0px 0px -6% 0px',
+          threshold: 0.05,
+        }
+      );
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
+
+    // GPU compositor-only desktop ambient pointer-reactive glow (zero :root mutations)
+    const ambientGlow = document.querySelector<HTMLElement>('.ambient-glow');
     const finePointer = window.matchMedia('(pointer: fine)');
     const noReducedMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    if (finePointer.matches && noReducedMotion.matches) {
+    if (ambientGlow && finePointer.matches && noReducedMotion.matches) {
       let rafId = 0;
-      let gx = 0;
-      let gy = 0;
+      let gx = window.innerWidth * 0.5;
+      let gy = window.innerHeight * 0.25;
       window.addEventListener(
         'pointermove',
         (e) => {
@@ -381,8 +518,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
           gy = e.clientY;
           if (!rafId) {
             rafId = window.requestAnimationFrame(() => {
-              root.style.setProperty('--glow-x', `${gx}px`);
-              root.style.setProperty('--glow-y', `${gy}px`);
+              ambientGlow.style.transform = `translate3d(${gx}px, ${gy}px, 0) translate3d(-50%, -50%, 0)`;
               rafId = 0;
             });
           }
@@ -394,6 +530,10 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
 </BaseLayout>
 
 <style>
+  #main-content:focus {
+    outline: none;
+  }
+
   .about-lead {
     font-family: var(--font-display);
     font-size: clamp(1.12rem, 1.02rem + 0.35vw, 1.28rem);
@@ -437,6 +577,9 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     border-radius: var(--radius-md);
     background-color: var(--surface-low);
     border: 1px solid var(--border);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--primary) 10%, transparent),
+      var(--card-shadow);
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
@@ -455,6 +598,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     font-weight: 500;
     line-height: 1.4;
     color: var(--ink);
+    text-wrap: balance;
   }
 
   /* Contact & Footer */
@@ -489,6 +633,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     line-height: 1.3;
     letter-spacing: -0.015em;
     color: var(--ink);
+    text-wrap: balance;
   }
 
   .contact-intro {
@@ -503,6 +648,30 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
+  }
+
+  .contact-copy-btn .copy-icon-default,
+  .contact-copy-btn .copy-icon-success {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .contact-copy-btn .copy-icon-success {
+    display: none;
+    color: var(--success);
+  }
+
+  .contact-copy-btn.is-copied {
+    color: var(--ink);
+    border-color: var(--success-border);
+  }
+
+  .contact-copy-btn.is-copied .copy-icon-default {
+    display: none;
+  }
+
+  .contact-copy-btn.is-copied .copy-icon-success {
+    display: inline-flex;
   }
 
   @media (max-width: 639px) {
@@ -532,6 +701,13 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     transition: color var(--duration-fast) var(--ease-state);
   }
 
+  @media (max-width: 1023px), (pointer: coarse) {
+    .contact-meta-link {
+      min-height: 2.75rem;
+      padding-block: 0.4rem;
+    }
+  }
+
   .contact-meta-link:hover {
     color: var(--primary);
   }
@@ -548,6 +724,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     .contact-links-row {
       flex-direction: column;
       align-items: flex-start;
+      gap: 0;
     }
   }
 
@@ -557,9 +734,18 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    padding-top: var(--space-2);
+    padding-top: var(--space-4);
+    padding-bottom: max(var(--space-10), calc(var(--space-8) + env(safe-area-inset-bottom)));
+    border-top: 1px solid var(--border-subtle);
     font-size: 0.78rem;
     color: var(--ink-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer {
+      grid-column: 2;
+      padding-bottom: var(--space-12);
+    }
   }
 
   .footer-left {
@@ -577,6 +763,13 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     color: var(--ink-muted);
     text-decoration: none;
     transition: color var(--duration-fast) var(--ease-state);
+  }
+
+  @media (max-width: 1023px), (pointer: coarse) {
+    .back-to-top {
+      min-height: 2.75rem;
+      padding-inline: 0.25rem;
+    }
   }
 
   .back-to-top:hover {

@@ -9,24 +9,24 @@ const { copy } = Astro.props;
 ---
 
 <section id="experience" class="section-block" aria-labelledby="experience-heading">
-  <header class="section-header">
+  <header class="section-header" data-reveal>
     <div class="section-title-group">
       <span class="section-index">{copy.index}</span>
       <h2 id="experience-heading" class="section-heading">{copy.heading}</h2>
     </div>
   </header>
 
-  <p class="section-intro">{copy.intro}</p>
+  <p class="section-intro" data-reveal>{copy.intro}</p>
 
   <ol class="timeline">
     {copy.items.map((item) => (
-      <li class="timeline-item">
+      <li class="timeline-item" data-reveal>
         <span
           class:list={['timeline-marker', { 'is-current': item.isCurrent }]}
           aria-hidden="true"
         ></span>
 
-        <article class="experience-card">
+        <article class:list={['experience-card', { 'is-current': item.isCurrent }]}>
           <header class="exp-header">
             <div class="exp-title-group">
               <h3 class="exp-role">{item.role}</h3>
@@ -49,7 +49,7 @@ const { copy } = Astro.props;
 
           <footer class="exp-tags">
             {item.tags.map((tag) => (
-              <span class="chip chip-accent">{tag}</span>
+              <span class:list={['chip', { 'chip-accent': item.isCurrent }]}>{tag}</span>
             ))}
           </footer>
         </article>
@@ -73,9 +73,15 @@ const { copy } = Astro.props;
     position: absolute;
     left: 0.42rem;
     top: 1.4rem;
-    bottom: 1.4rem;
+    bottom: 0;
     width: 1px;
-    background-color: var(--border);
+    background: linear-gradient(
+      to bottom,
+      var(--primary) 0%,
+      var(--border) 18%,
+      var(--border) 88%,
+      transparent 100%
+    );
   }
 
   .timeline-item {
@@ -115,14 +121,18 @@ const { copy } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    transition:
-      border-color var(--duration-fast) var(--ease-state),
-      background-color var(--duration-fast) var(--ease-state);
+    transition: border-color var(--duration-fast) var(--ease-state);
+  }
+
+  .experience-card.is-current {
+    border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--primary) 22%, transparent),
+      var(--card-shadow);
   }
 
   .experience-card:hover {
-    border-color: var(--border-strong);
-    background-color: var(--surface);
+    border-color: color-mix(in srgb, var(--primary) 38%, var(--border-strong));
   }
 
   @media (max-width: 639px) {

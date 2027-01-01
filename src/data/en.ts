@@ -4,9 +4,9 @@ export const en: PortfolioCopy = {
   locale: 'en',
   htmlLang: 'en',
   meta: {
-    title: 'Souhayl Hersi — Software Engineering Student & Developer Co-op',
+    title: 'Souhayl Hersi — Software Developer Co-op & uOttawa SWE',
     description:
-      'Bilingual (EN/FR) portfolio of Souhayl Hersi, a Software Engineering student at the University of Ottawa and Software Developer Co-op at Transport Canada building reliable full-stack systems.',
+      'Bilingual (EN/FR) portfolio of Souhayl Hersi — Software Developer Co-op at Transport Canada & uOttawa Software Engineering student (.NET 8, C#, PostgreSQL).',
     ogImageAlt:
       'Souhayl Hersi — Software Developer Co-op at Transport Canada and Software Engineering student at the University of Ottawa',
   },
@@ -46,7 +46,7 @@ export const en: PortfolioCopy = {
     location: 'Ottawa, ON',
     statusShort: 'Software Developer Co-op · Transport Canada',
     summary:
-      'Bilingual Software Engineering student building dependable .NET and full-stack web systems, focused on data integrity, automated testing, and clean modernization.',
+      'Shipping production .NET 8, ASP.NET Core, Blazor, and PostgreSQL features—focused on legacy modernization, data integrity, and automated testing.',
     availability: 'Currently at Transport Canada · Open to future co-op opportunities',
     primaryCta: 'View Resume',
     downloadCta: 'Download PDF',
@@ -54,20 +54,21 @@ export const en: PortfolioCopy = {
     resumeShortCta: 'Resume',
     photoAlt: 'Portrait of Souhayl Hersi',
     socialsLabel: 'Social and contact links',
+    profileNavLabel: 'Profile and navigation',
   },
   about: {
     index: '01',
     heading: 'About',
-    lead: 'Engineering pragmatic, maintainable software across public-sector modernization and full-stack web development.',
+    lead: 'Building reliable, testable software across federal system modernization and full-stack web engineering.',
     paragraphs: [
-      'I study Software Engineering at the University of Ottawa (BASc, Expected Winter 2029) while working as a Software Developer Co-op at Transport Canada, Government of Canada. Day to day, I ship features and fixes on a .NET 8 vessel registration platform built with C#, ASP.NET Core, Blazor, and PostgreSQL.',
-      'My work emphasizes root-cause debugging, careful data migration, automated verification with xUnit/bUnit and end-to-end testing, and collaborative Agile delivery in Azure DevOps. Previously, I validated high-accuracy federal census data at Statistics Canada and led youth robotics and coding workshops in a bilingual STEAM camp.',
-      'Fluent in both English and French (and conversant in Somali), I design this portfolio as a calm, fast index that will link out to standalone full-stack repositories as each one launches.',
+      'I’m a Software Engineering student at the University of Ottawa (BASc, Expected Winter 2029) and a Software Developer Co-op at Transport Canada, Government of Canada. Day to day, I ship features and bug fixes on a .NET 8 vessel registration platform built with C#, ASP.NET Core, Blazor, and PostgreSQL.',
+      'My engineering focus is root-cause debugging across UI and database layers, legacy data migration, automated verification with xUnit/bUnit and end-to-end tests, and Agile delivery in Azure DevOps. Previously, I collected and validated federal census records across 100+ assignments at Statistics Canada and led youth robotics and coding activities at the Canada Science and Technology Museum.',
+      'Trilingual—fluent in English and French, and a Somali speaker—I collaborate seamlessly across bilingual Canadian engineering teams. Below is my work experience, technical toolkit, and dedicated slots for upcoming standalone full-stack builds.',
     ],
     highlights: [
       { label: 'Transport Canada', value: 'Software Developer Co-op' },
       { label: 'University of Ottawa', value: 'BASc Software Engineering ’29' },
-      { label: 'Bilingual', value: 'English & French (Fluent)' },
+      { label: 'Languages', value: 'Fluent EN / FR · Somali' },
     ],
   },
   projects: {
@@ -78,7 +79,7 @@ export const en: PortfolioCopy = {
     slotPreviewLabel: 'Architecture Preview',
     standaloneBadge: 'Standalone Repo',
     intro:
-      'This hub intentionally showcases independent, production-grade full-stack repositories rather than small demos. Each build below will launch in its own repository with a dedicated live URL and architecture notes.',
+      'Curated index for standalone full-stack applications—each shipped in its own GitHub repository with dedicated hosting, tests, and architecture notes.',
     statusLabels: {
       live: 'Live',
       'in-development': 'In Development',
@@ -87,12 +88,10 @@ export const en: PortfolioCopy = {
     viewLiveLabel: 'Live Site',
     architectureLabel: 'Architecture Focus',
     stackLabel: 'Stack',
-    stackPendingLabel: 'Stack · Reserved',
-    livePendingLabel: 'Live URL: Pending',
-    repoPendingLabel: 'GitHub Repo: Pending',
+    stackPendingLabel: 'Stack · Upcoming',
+    manifestItems: ['Dedicated Repo', 'Live URL', 'Architecture Notes'],
     comingSoonNote: 'Standalone repository launching separately with dedicated deployment.',
-    hubFooterNote:
-      'Want to browse current public code and activity in the meantime?',
+    hubFooterNote: 'Want to browse current public code and activity in the meantime?',
     visitGithubLabel: 'Visit GitHub',
   },
   experience: {
@@ -111,10 +110,10 @@ export const en: PortfolioCopy = {
         summary:
           'Modernizing a legacy Government of Canada vessel registration platform on .NET 8 with C#, ASP.NET Core, Blazor, and PostgreSQL.',
         highlights: [
-          'Delivered features and bug fixes for a .NET 8 vessel registration platform (C#, ASP.NET Core, Blazor), supporting legacy modernization and registration/certificate data migration.',
-          'Investigated production and customer-reported issues by tracing root causes across UI components, backend services, and integrations using logs, breakpoints, and PostgreSQL queries.',
-          'Strengthened validation, error handling, and workflow state transitions, verifying changes with xUnit/bUnit unit tests and end-to-end testing to reduce regression risk before release.',
-          'Collaborated with developers, business analysts, and testers in Agile sprints to review legacy code and refine requirements, tracking work items and pull requests in Azure DevOps.',
+          'Shipped features and bug fixes for a .NET 8 vessel registration platform (C#, ASP.NET Core, Blazor), modernizing a legacy Government of Canada system and supporting registration and certificate data migration.',
+          'Diagnosed production and customer-reported issues across UI components, backend services, and integrations using logs, breakpoints, and PostgreSQL queries to validate data and workflow state.',
+          'Strengthened validation, error handling, and workflow state transitions, verifying changes with xUnit/bUnit and end-to-end tests to reduce regression risk before release.',
+          'Collaborated with developers, business analysts, and testers in Agile sprints to review legacy code and refine requirements, managing work items and pull request reviews in Azure DevOps.',
         ],
         tags: ['C#', '.NET 8', 'ASP.NET Core', 'Blazor', 'PostgreSQL', 'xUnit / bUnit', 'Azure DevOps'],
       },
@@ -127,7 +126,7 @@ export const en: PortfolioCopy = {
         summary:
           'Collected and validated federal census records with strict accuracy, confidentiality, and deadline accountability.',
         highlights: [
-          'Validated federal census data across 100+ assignments, maintaining strict accuracy and data-integrity standards for federal reporting.',
+          'Collected and validated census data across 100+ assignments, upholding strict accuracy and data-integrity standards for federal reporting.',
           'Managed an independent caseload while consistently meeting Statistics Canada operational deadlines.',
           'Communicated clearly and professionally with the public to gather, clarify, and confirm sensitive information.',
         ],
@@ -140,11 +139,11 @@ export const en: PortfolioCopy = {
         location: 'Ottawa, ON',
         period: 'June 2023 – Aug 2023',
         summary:
-          'Facilitated hands-on robotics and coding workshops for youth in a bilingual STEAM environment.',
+          'Led hands-on robotics and coding activities for youth in a bilingual STEAM environment.',
         highlights: [
-          'Led robotics and coding workshops for youth in a bilingual English/French STEAM camp.',
+          'Led robotics and coding activities for youth in a bilingual STEAM camp.',
           'Guided participants through hands-on robot building and block-coding challenges.',
-          'Fostered creativity, teamwork, and structured problem-solving through interactive learning.',
+          'Fostered creativity and problem-solving through interactive learning.',
         ],
         tags: ['Bilingual Facilitation', 'Robotics', 'Coding Workshops', 'STEAM'],
       },
@@ -231,10 +230,13 @@ export const en: PortfolioCopy = {
   contact: {
     index: '05',
     heading: 'Resume & Contact',
-    cardTitle: 'Evaluating for Software Engineering roles or co-op internships?',
+    cardTitle: 'Hiring for Software Engineering co-op or intern roles?',
     intro:
       'Inspect my resume inline, download a PDF copy, or reach out directly via email or LinkedIn. Available in both English and French.',
     emailLabel: 'Email',
+    copyEmailLabel: 'Copy email',
+    emailCopiedToast: 'Email copied',
+    emailCopyFailedToast: 'Could not copy email',
     linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     availabilityNote: 'Based in Ottawa, ON · Available in English and French.',
@@ -247,11 +249,13 @@ export const en: PortfolioCopy = {
   },
   resumeModal: {
     title: 'Souhayl_Hersi_Resume.pdf',
-    subtitle: 'Software Engineering Resume · Bilingual (EN / FR)',
+    subtitle: 'Software Engineering Resume · Ottawa, ON',
     closeLabel: 'Close resume preview',
     closeButton: 'Close',
     openNewTabLabel: 'Open in new tab',
     downloadLabel: 'Download PDF',
+    loadingLabel: 'Loading resume PDF…',
+    footerHint: 'Press Esc to close · Open or download above',
     fallbackTitle: 'Inline PDF preview unavailable',
     fallbackMessage:
       'Your browser cannot display an embedded PDF here. Use the Open in new tab or Download PDF buttons above to view the resume.',

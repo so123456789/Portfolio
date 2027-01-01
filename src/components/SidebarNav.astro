@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/image_SH.jpeg';
 import type { PortfolioCopy } from '../data/types';
 import { withBase } from '../utils/paths';
 import Icon from './Icon.astro';
@@ -10,44 +12,53 @@ interface Props {
 }
 
 const { copy } = Astro.props;
-const portraitSrc = withBase('images/image_SH.jpeg');
 const resumeUrl = withBase(copy.resumeModal.pdfFile);
 ---
 
-<aside class="sidebar-rail">
+<aside class="sidebar-rail" aria-label={copy.hero.profileNavLabel}>
   <div class="rail-top">
     <!-- Portrait & Live Co-op Status Pill -->
     <div class="identity-media-row">
       <div class="portrait-frame">
-        <img
-          src={portraitSrc}
-          alt={copy.hero.photoAlt}
-          width="84"
-          height="84"
+        <Picture
+          src={portrait}
+          widths={[96, 160, 240]}
+          sizes="(max-width: 639px) 60px, 76px"
+          formats={['avif', 'webp']}
+          fallbackFormat="jpeg"
+          quality={82}
           loading="eager"
-          decoding="async"
+          decoding="sync"
           fetchpriority="high"
+          pictureAttributes={{ class: 'portrait-picture' }}
           class="portrait-img"
+          alt={copy.hero.photoAlt}
         />
       </div>
 
-      <span class="status-pill" role="status">
+      <span class="status-pill">
         <span class="status-dot" aria-hidden="true"></span>
         <span>{copy.hero.statusShort}</span>
       </span>
     </div>
 
-    <!-- Identity Header (Single H1 for the entire document) -->
-    <header class="identity-header">
+    <!-- Identity Block (Single H1 for the entire document) -->
+    <div class="identity-header">
       <h1 class="identity-name">{copy.hero.name}</h1>
       <p class="identity-role">{copy.hero.role}</p>
       <p class="identity-meta mono">{copy.hero.eyebrow}</p>
       <p class="identity-summary">{copy.hero.summary}</p>
-    </header>
+    </div>
 
     <!-- Primary Resume CTAs -->
     <div class="rail-ctas">
-      <button type="button" class="btn btn-primary" data-open-resume>
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-open-resume
+        aria-haspopup="dialog"
+        aria-controls="resume-dialog"
+      >
         <Icon name="document" size={16} />
         <span>{copy.hero.primaryCta}</span>
       </button>
@@ -68,7 +79,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
           href={item.href}
           class="rail-nav-link"
           data-spy-link={item.id}
-          aria-current={idx === 0 ? 'true' : undefined}
+          aria-current={idx === 0 ? 'location' : undefined}
         >
           <span class="nav-indicator" aria-hidden="true"></span>
           <span class="nav-idx mono">{item.index}</span>
@@ -85,7 +96,7 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       <ThemeToggle copy={copy.controls.theme} variant="segmented" />
     </div>
 
-    <div class="rail-socials" aria-label={copy.hero.socialsLabel}>
+    <div class="rail-socials" role="group" aria-label={copy.hero.socialsLabel}>
       <a
         href={copy.contact.links.mailto}
         class="social-link"
@@ -115,20 +126,40 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
         <span class="sr-only">{copy.contact.githubLabel}</span>
       </a>
       <span class="social-divider" aria-hidden="true"></span>
-      <a href={copy.contact.links.mailto} class="social-email mono">
-        {copy.contact.links.email}
-      </a>
+      <button
+        type="button"
+        class="social-email-btn mono"
+        data-copy-email={copy.contact.links.email}
+        data-copied-toast={copy.contact.emailCopiedToast}
+        data-failed-toast={copy.contact.emailCopyFailedToast}
+        aria-label={`${copy.contact.copyEmailLabel}: ${copy.contact.links.email}`}
+      >
+        <span class="copy-email-text">{copy.contact.links.email}</span>
+        <span class="copy-icon-default" aria-hidden="true">
+          <Icon name="copy" size={13} />
+        </span>
+        <span class="copy-icon-success" aria-hidden="true">
+          <Icon name="check" size={13} />
+        </span>
+      </button>
     </div>
   </div>
 </aside>
 
 <style>
   .sidebar-rail {
-    padding-top: var(--space-8);
+    padding-top: var(--space-5);
     display: flex;
     flex-direction: column;
-    gap: var(--space-8);
+    gap: var(--space-5);
     min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .sidebar-rail {
+      padding-top: var(--space-8);
+      gap: var(--space-8);
+    }
   }
 
   @media (min-width: 1024px) {
@@ -149,7 +180,13 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
   .rail-top {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .rail-top {
+      gap: var(--space-6);
+    }
   }
 
   .identity-media-row {
@@ -160,11 +197,12 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
   }
 
   .portrait-frame {
-    width: 4.75rem;
-    height: 4.75rem;
+    position: relative;
+    width: 3.75rem;
+    height: 3.75rem;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1.5px solid var(--border-strong);
+    border: 1px solid color-mix(in srgb, var(--border-strong) 72%, var(--border));
     background-color: var(--surface-low);
     box-shadow:
       0 0 0 4px color-mix(in srgb, var(--primary) 10%, transparent),
@@ -172,11 +210,44 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     flex-shrink: 0;
   }
 
-  .portrait-img {
+  @media (min-width: 640px) {
+    .portrait-frame {
+      width: 4.75rem;
+      height: 4.75rem;
+    }
+  }
+
+  :global(:root[data-theme='dark']) .portrait-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 14px rgb(1 15 32 / 0.34);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .portrait-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow: inset 0 0 14px rgb(1 15 32 / 0.34);
+    }
+  }
+
+  .portrait-frame :global(.portrait-picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .portrait-frame :global(.portrait-img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 38%;
+    object-position: 50% 24%;
   }
 
   .status-pill {
@@ -285,7 +356,6 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
   .nav-idx {
     font-size: 0.72rem;
     color: var(--ink-muted);
-    opacity: 0.8;
   }
 
   .rail-nav-link:hover {
@@ -297,20 +367,19 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     background-color: var(--ink-secondary);
   }
 
-  .rail-nav-link[aria-current='true'] {
+  .rail-nav-link[aria-current='location'] {
     color: var(--ink);
     font-weight: 600;
   }
 
-  .rail-nav-link[aria-current='true'] .nav-indicator {
+  .rail-nav-link[aria-current='location'] .nav-indicator {
     width: 3rem;
     height: 2px;
     background-color: var(--primary);
   }
 
-  .rail-nav-link[aria-current='true'] .nav-idx {
+  .rail-nav-link[aria-current='location'] .nav-idx {
     color: var(--primary);
-    opacity: 1;
   }
 
   /* Bottom bar inside left rail */
@@ -379,15 +448,64 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
     margin-inline: var(--space-1);
   }
 
-  .social-email {
-    font-size: 0.76rem;
-    color: var(--ink-muted);
-    text-decoration: none;
-    transition: color var(--duration-fast) var(--ease-state);
-    overflow-wrap: anywhere;
+  @media (max-width: 479px) {
+    .social-divider {
+      display: none;
+    }
   }
 
-  .social-email:hover {
+  .social-email-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.32rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background-color: transparent;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition:
+      color var(--duration-fast) var(--ease-state),
+      background-color var(--duration-fast) var(--ease-state),
+      border-color var(--duration-fast) var(--ease-state);
+  }
+
+  @media (max-width: 1023px), (pointer: coarse) {
+    .social-email-btn {
+      min-height: 2.75rem;
+      padding-inline: 0.6rem;
+    }
+  }
+
+  .social-email-btn:hover {
     color: var(--primary);
+    background-color: var(--surface-low);
+    border-color: var(--border-subtle);
+  }
+
+  .copy-icon-default,
+  .copy-icon-success {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .copy-icon-success {
+    display: none;
+    color: var(--success);
+  }
+
+  .social-email-btn.is-copied {
+    color: var(--ink);
+  }
+
+  .social-email-btn.is-copied .copy-icon-default {
+    display: none;
+  }
+
+  .social-email-btn.is-copied .copy-icon-success {
+    display: inline-flex;
   }
 </style>

@@ -14,16 +14,16 @@ export const flagshipProjects: FlagshipProject[] = [
     status: 'in-development',
     slotNumber: '01',
     title: {
-      en: 'Flagship Slot 01 — Launching Soon',
-      fr: 'Projet phare 01 — Bientôt disponible',
+      en: 'Flagship Build 01 — In Development',
+      fr: 'Projet phare 01 — En développement',
     },
     tagline: {
-      en: 'Standalone full-stack repository',
-      fr: 'Dépôt full-stack indépendant',
+      en: 'Backend API & Relational Data Architecture',
+      fr: 'API back-end et architecture de données relationnelles',
     },
     description: {
-      en: 'Reserved for the first independent full-stack application in this hub, shipped in its own GitHub repository with a dedicated live URL, clear setup instructions, and end-to-end documentation.',
-      fr: 'Réservé à la première application full-stack indépendante de ce portfolio, publiée dans son propre dépôt GitHub avec une URL en ligne dédiée, un guide d’installation clair et une documentation complète.',
+      en: 'Independent full-stack repository launching with a dedicated deployment, relational schema design, clear API contracts, and automated test coverage.',
+      fr: 'Application full-stack indépendante livrée avec un déploiement dédié, un schéma relationnel soigné, des contrats d’API clairs et des tests automatisés.',
     },
     stack: [],
     architectureFocus: {
@@ -36,16 +36,16 @@ export const flagshipProjects: FlagshipProject[] = [
     status: 'in-development',
     slotNumber: '02',
     title: {
-      en: 'Flagship Slot 02 — Launching Soon',
-      fr: 'Projet phare 02 — Bientôt disponible',
+      en: 'Flagship Build 02 — In Development',
+      fr: 'Projet phare 02 — En développement',
     },
     tagline: {
-      en: 'Standalone full-stack repository',
-      fr: 'Dépôt full-stack indépendant',
+      en: 'Full-Stack Web & Predictable State Workflows',
+      fr: 'Application web full-stack et gestion d’état',
     },
     description: {
-      en: 'Planned as a second standalone repo built and deployed independently from this portfolio site, linking directly to live hosting and technical decision records once ready for review.',
-      fr: 'Prévu comme deuxième dépôt indépendant conçu et déployé séparément de ce site portfolio, avec des liens directs vers l’hébergement en ligne et les notes techniques une fois prêt.',
+      en: 'Standalone web application emphasizing data modeling, predictable workflow transitions, strong validation and error handling, and maintainable tests.',
+      fr: 'Application web autonome axée sur la modélisation des données, des transitions d’état prévisibles, une validation rigoureuse et une couverture de tests maintenable.',
     },
     stack: [],
     architectureFocus: {
@@ -58,21 +58,21 @@ export const flagshipProjects: FlagshipProject[] = [
     status: 'in-development',
     slotNumber: '03',
     title: {
-      en: 'Flagship Slot 03 — Launching Soon',
-      fr: 'Projet phare 03 — Bientôt disponible',
+      en: 'Flagship Build 03 — In Development',
+      fr: 'Projet phare 03 — En développement',
     },
     tagline: {
-      en: 'Standalone full-stack repository',
-      fr: 'Dépôt full-stack indépendant',
+      en: 'Bilingual UX & Automated Delivery Pipeline',
+      fr: 'Expérience bilingue et livraison CI/CD automatisée',
     },
     description: {
-      en: 'Reserved for a third independent full-stack release arriving sequentially, ensuring each project stays focused, well-tested, and accessible in its own repository with a dedicated URL.',
-      fr: 'Réservé à une troisième réalisation full-stack indépendante publiée progressivement, afin que chaque projet demeure ciblé, testé et accessible dans son propre dépôt avec une URL dédiée.',
+      en: 'Dedicated repository pairing accessible English/French UX with automated CI checks, reproducible builds, and clear architecture notes.',
+      fr: 'Dépôt dédié alliant interface bilingue accessible, vérifications CI automatisées, déploiement reproductible et notes d’architecture.',
     },
     stack: [],
     architectureFocus: {
       en: 'Accessible bilingual UX, automated CI/CD deployment, and observable production behavior.',
-      fr: 'Expérience bilingue accessible, déploiement CI/CD automatisé et comportement observable en production.',
+      fr: 'Expérience bilingue accessible, déploiement CI/CD automatisé et observabilité en production.',
     },
   },
 ];

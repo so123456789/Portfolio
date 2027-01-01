@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+
+const enHome = withBase('');
+const frHome = withBase('fr/');
+---
+
+<BaseLayout
+  locale="en"
+  title="404 — Page Not Found · Souhayl Hersi"
+  description="Page not found / Page introuvable"
+  ogImageAlt="Souhayl Hersi"
+  noindex
+>
+  <main class="not-found-shell">
+    <section class="not-found-card" aria-labelledby="not-found-heading">
+      <div class="not-found-top">
+        <span class="not-found-monogram" aria-hidden="true">SH</span>
+        <span class="not-found-eyebrow mono">404 · NOT FOUND / <span lang="fr">INTROUVABLE</span></span>
+      </div>
+
+      <h1 id="not-found-heading" class="not-found-title">
+        <span>This page doesn’t exist.</span>
+        <span class="not-found-title-fr" lang="fr">Cette page est introuvable.</span>
+      </h1>
+
+      <p class="not-found-copy">
+        <span>The link may have moved or been mistyped. Return to the main portfolio below.</span>
+        <span class="not-found-copy-fr" lang="fr">
+          Le lien a peut-être été déplacé ou mal saisi. Revenez au portfolio principal ci-dessous.
+        </span>
+      </p>
+
+      <div class="not-found-actions">
+        <a href={enHome} class="btn btn-primary">Return to Portfolio (EN)</a>
+        <a href={frHome} lang="fr" hreflang="fr" class="btn btn-secondary">
+          Portfolio en français (FR)
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .not-found-card {
+    width: min(100%, 34rem);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-low);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 479px) {
+    .not-found-card {
+      padding: var(--space-6);
+    }
+  }
+
+  .not-found-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .not-found-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-lowest);
+    border: 1px solid var(--border-strong);
+    color: var(--primary);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .not-found-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+  }
+
+  .not-found-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .not-found-title-fr {
+    font-size: 0.88em;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .not-found-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    text-wrap: pretty;
+  }
+
+  .not-found-copy-fr {
+    color: var(--ink-muted);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-1);
+  }
+
+  @media (max-width: 479px) {
+    .not-found-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

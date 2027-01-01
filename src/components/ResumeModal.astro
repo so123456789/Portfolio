@@ -30,6 +30,7 @@ const resumeUrl = withBase(copy.pdfFile);
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-ghost modal-action-btn"
+        aria-label={copy.openNewTabLabel}
       >
         <Icon name="external" size={14} />
         <span class="action-label-desktop">{copy.openNewTabLabel}</span>
@@ -38,6 +39,7 @@ const resumeUrl = withBase(copy.pdfFile);
         href={resumeUrl}
         download={copy.fileName}
         class="btn btn-primary modal-action-btn"
+        aria-label={copy.downloadLabel}
       >
         <Icon name="download" size={14} />
         <span class="action-label-desktop">{copy.downloadLabel}</span>
@@ -55,7 +57,12 @@ const resumeUrl = withBase(copy.pdfFile);
     </div>
   </header>
 
-  <div class="modal-body">
+  <div class="modal-body" data-pdf-container>
+    <div class="pdf-loading-state mono" aria-hidden="true">
+      <span class="pdf-spinner"></span>
+      <span>{copy.loadingLabel}</span>
+    </div>
+
     <!-- Desktop / Fine-Pointer inline PDF viewer -->
     <iframe
       id="resume-pdf-frame"
@@ -96,7 +103,7 @@ const resumeUrl = withBase(copy.pdfFile);
   <footer class="modal-footer">
     <div class="modal-footer-meta">
       <span class="mono footer-file">{copy.fileName}</span>
-      <span class="footer-hint">{copy.fallbackMessage}</span>
+      <span class="footer-hint">{copy.footerHint}</span>
     </div>
     <form method="dialog">
       <button type="submit" class="btn btn-secondary modal-footer-close">
@@ -158,15 +165,6 @@ const resumeUrl = withBase(copy.pdfFile);
     font-size: 0.78rem;
   }
 
-  @media (max-width: 639px) {
-    .action-label-desktop {
-      display: none;
-    }
-    .modal-action-btn {
-      padding: 0.35rem 0.55rem;
-    }
-  }
-
   .close-form {
     display: inline-flex;
   }
@@ -194,10 +192,6 @@ const resumeUrl = withBase(copy.pdfFile);
       width: 2.75rem;
       height: 2.75rem;
     }
-    .modal-action-btn {
-      min-height: 2.75rem;
-      min-width: 2.75rem;
-    }
   }
 
   .modal-close-btn:hover {
@@ -207,6 +201,7 @@ const resumeUrl = withBase(copy.pdfFile);
   }
 
   .modal-body {
+    position: relative;
     flex: 1 1 auto;
     min-height: 60vh;
     min-height: 60dvh;
@@ -216,14 +211,55 @@ const resumeUrl = withBase(copy.pdfFile);
     flex-direction: column;
   }
 
+  @keyframes pdf-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .pdf-loading-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    pointer-events: none;
+    transition: opacity var(--duration-fast) var(--ease-state);
+  }
+
+  .pdf-spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pdf-spinner {
+      animation: pdf-spin 0.8s linear infinite;
+    }
+  }
+
+  .modal-body.is-loaded .pdf-loading-state {
+    opacity: 0;
+    visibility: hidden;
+  }
+
   .resume-pdf-viewer {
+    position: relative;
+    z-index: 1;
     width: 100%;
     flex: 1 1 auto;
     min-height: 60vh;
     min-height: 60dvh;
     border: 0;
     display: block;
-    background-color: var(--surface-lowest);
+    background-color: transparent;
   }
 
   .mobile-pdf-card {
@@ -282,7 +318,10 @@ const resumeUrl = withBase(copy.pdfFile);
   }
 
   @media (max-width: 767px), (pointer: coarse) {
-    .resume-pdf-viewer {
+    .modal-action-btn,
+    .pdf-loading-state,
+    .resume-pdf-viewer,
+    .footer-hint {
       display: none;
     }
 
@@ -293,10 +332,6 @@ const resumeUrl = withBase(copy.pdfFile);
 
     .mobile-pdf-card {
       display: flex;
-    }
-
-    .footer-hint {
-      display: none;
     }
   }
 
@@ -338,5 +373,12 @@ const resumeUrl = withBase(copy.pdfFile);
     min-height: 2rem;
     padding: 0.35rem 0.85rem;
     font-size: 0.8rem;
+  }
+
+  @media (max-width: 1023px), (pointer: coarse) {
+    .modal-footer-close {
+      min-height: 2.75rem;
+      padding-inline: 1rem;
+    }
   }
 </style>

@@ -74,6 +74,7 @@ export interface PortfolioCopy {
   meta: {
     title: string;
     description: string;
+    ogImageAlt: string;
   };
   skipLink: string;
   nav: {
@@ -112,6 +113,7 @@ export interface PortfolioCopy {
     resumeShortCta: string;
     photoAlt: string;
     socialsLabel: string;
+    profileNavLabel: string;
   };
   about: {
     index: string;
@@ -137,8 +139,7 @@ export interface PortfolioCopy {
     architectureLabel: string;
     stackLabel: string;
     stackPendingLabel: string;
-    livePendingLabel: string;
-    repoPendingLabel: string;
+    manifestItems: [string, string, string];
     comingSoonNote: string;
     hubFooterNote: string;
     visitGithubLabel: string;
@@ -167,6 +168,9 @@ export interface PortfolioCopy {
     cardTitle: string;
     intro: string;
     emailLabel: string;
+    copyEmailLabel: string;
+    emailCopiedToast: string;
+    emailCopyFailedToast: string;
     linkedinLabel: string;
     githubLabel: string;
     availabilityNote: string;
@@ -179,6 +183,8 @@ export interface PortfolioCopy {
     closeButton: string;
     openNewTabLabel: string;
     downloadLabel: string;
+    loadingLabel: string;
+    footerHint: string;
     fallbackTitle: string;
     fallbackMessage: string;
     mobileCardTitle: string;

@@ -7,14 +7,90 @@ interface Props {
   locale: Locale;
   title: string;
   description: string;
+  ogImageAlt: string;
+  noindex?: boolean;
 }
 
-const { locale, title, description } = Astro.props;
+const { locale, title, description, ogImageAlt, noindex = false } = Astro.props;
 
 const enUrl = absoluteUrl('');
 const frUrl = absoluteUrl('fr/');
 const canonicalUrl = locale === 'fr' ? frUrl : enUrl;
+const ogImageUrl = absoluteUrl(locale === 'fr' ? 'og-fr.png' : 'og-en.png');
+const portraitUrl = absoluteUrl('images/image_SH.jpeg');
 const faviconUrl = withBase('favicon.svg');
+const appleTouchIconUrl = withBase('apple-touch-icon.png');
+const manifestUrl = withBase('manifest.webmanifest');
+const sitemapUrl = withBase('sitemap.xml');
+
+const googleFontsUrl =
+  'https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Mona+Sans:wght@600;700&family=Source+Code+Pro:wght@400;500&display=swap';
+
+const structuredData = noindex
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'ProfilePage',
+          '@id': `${canonicalUrl}#profile`,
+          url: canonicalUrl,
+          name: title,
+          description,
+          inLanguage: locale === 'fr' ? 'fr-CA' : 'en-CA',
+          mainEntity: { '@id': `${enUrl}#person` },
+        },
+        {
+          '@type': 'Person',
+          '@id': `${enUrl}#person`,
+          name: 'Souhayl Hersi',
+          url: enUrl,
+          image: portraitUrl,
+          email: 'mailto:souhaylhersi@gmail.com',
+          jobTitle:
+            locale === 'fr'
+              ? 'Stagiaire en développement logiciel (coop)'
+              : 'Software Developer Co-op',
+          worksFor: {
+            '@type': 'GovernmentOrganization',
+            name:
+              locale === 'fr'
+                ? 'Transports Canada, gouvernement du Canada'
+                : 'Transport Canada, Government of Canada',
+          },
+          affiliation: {
+            '@type': 'CollegeOrUniversity',
+            name: locale === 'fr' ? 'Université d’Ottawa' : 'University of Ottawa',
+          },
+          homeLocation: {
+            '@type': 'Place',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Ottawa',
+              addressRegion: 'ON',
+              addressCountry: 'CA',
+            },
+          },
+          knowsLanguage: ['en', 'fr', 'so'],
+          knowsAbout: [
+            'Software Engineering',
+            'C#',
+            '.NET 8',
+            'ASP.NET Core',
+            'Blazor',
+            'PostgreSQL',
+            'React',
+            'TypeScript',
+            'Java',
+            'SQL',
+          ],
+          sameAs: [
+            'https://www.linkedin.com/in/souhaylhersi/',
+            'https://github.com/so123456789',
+          ],
+        },
+      ],
+    };
 ---
 
 <!doctype html>
@@ -27,27 +103,73 @@ const faviconUrl = withBase('favicon.svg');
     <title>{title}</title>
     <meta name="description" content={description} />
 
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
     <link rel="icon" type="image/svg+xml" href={faviconUrl} />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="fr" href={frUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIconUrl} />
+    <link rel="manifest" href={manifestUrl} />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:locale" content={locale === 'fr' ? 'fr_CA' : 'en_CA'} />
-    <meta property="og:locale:alternate" content={locale === 'fr' ? 'en_CA' : 'fr_CA'} />
+    {!noindex && (
+      <>
+        <link rel="sitemap" href={sitemapUrl} />
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="fr" href={frUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
 
-    <!-- Google Fonts: Mona Sans, Commissioner, Source Code Pro -->
+        <!-- Open Graph -->
+        <meta property="og:site_name" content="Souhayl Hersi" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:locale" content={locale === 'fr' ? 'fr_CA' : 'en_CA'} />
+        <meta property="og:locale:alternate" content={locale === 'fr' ? 'en_CA' : 'fr_CA'} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
+
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
+        />
+      </>
+    )}
+
+    <!-- Google Fonts (non-render-blocking async stylesheet + noscript fallback) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Mona+Sans:wght@600;700&family=Source+Code+Pro:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href={googleFontsUrl} media="print" data-font-async />
+    <script is:inline>
+      (function () {
+        var link = document.querySelector('link[data-font-async]');
+        if (!link) return;
+        if (link.sheet) {
+          link.media = 'all';
+        } else {
+          link.addEventListener(
+            'load',
+            function () {
+              link.media = 'all';
+            },
+            { once: true }
+          );
+        }
+      })();
+    </script>
+    <noscript>
+      <link rel="stylesheet" href={googleFontsUrl} />
+    </noscript>
 
     <!-- Zero-flash theme initialization (runs synchronously before first paint) -->
     <script is:inline>
@@ -68,11 +190,12 @@ const faviconUrl = withBase('favicon.svg');
         var csMeta = document.querySelector('meta[name="color-scheme"]');
         if (csMeta) csMeta.setAttribute('content', resolved);
         var tcMeta = document.querySelector('meta[name="theme-color"]');
-        if (tcMeta) tcMeta.setAttribute('content', resolved === 'dark' ? '#010F20' : '#F8F9FF');
+        if (tcMeta) tcMeta.setAttribute('content', resolved === 'dark' ? '#010F20' : '#F4F7FC');
       })();
     </script>
   </head>
   <body id="top">
+    <div class="ambient-glow" aria-hidden="true"></div>
     <slot />
   </body>
 </html>

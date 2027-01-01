@@ -7,6 +7,8 @@ export const fr: PortfolioCopy = {
     title: 'Souhayl Hersi — Étudiant en génie logiciel et stagiaire développeur',
     description:
       'Portfolio bilingue (FR/EN) de Souhayl Hersi, étudiant en génie logiciel à l’Université d’Ottawa et stagiaire en développement logiciel à Transports Canada.',
+    ogImageAlt:
+      'Souhayl Hersi — Développeur logiciel coop à Transports Canada et étudiant en génie logiciel à l’Université d’Ottawa',
   },
   skipLink: 'Aller au contenu principal',
   nav: {

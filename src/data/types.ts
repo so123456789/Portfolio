@@ -74,6 +74,7 @@ export interface PortfolioCopy {
   meta: {
     title: string;
     description: string;
+    ogImageAlt: string;
   };
   skipLink: string;
   nav: {

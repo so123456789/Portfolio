@@ -7,6 +7,8 @@ export const en: PortfolioCopy = {
     title: 'Souhayl Hersi — Software Engineering Student & Developer Co-op',
     description:
       'Bilingual (EN/FR) portfolio of Souhayl Hersi, a Software Engineering student at the University of Ottawa and Software Developer Co-op at Transport Canada building reliable full-stack systems.',
+    ogImageAlt:
+      'Souhayl Hersi — Software Developer Co-op at Transport Canada and Software Engineering student at the University of Ottawa',
   },
   skipLink: 'Skip to main content',
   nav: {

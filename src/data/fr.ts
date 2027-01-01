@@ -47,7 +47,7 @@ export const fr: PortfolioCopy = {
     statusShort: 'Développeur logiciel coop · Transports Canada',
     summary:
       'Développement de fonctionnalités .NET 10, ASP.NET Core, Blazor et PostgreSQL, axé sur la modernisation, l’intégrité des données et les tests automatisés.',
-    availability: 'Actuellement à Transports Canada · Ouvert aux prochains stages coop',
+    availability: 'À la recherche d’un stage coop ou d’un stage pour l’été 2027',
     primaryCta: 'Consulter le CV',
     downloadCta: 'Télécharger le PDF',
     secondaryCta: 'Me contacter',
@@ -231,7 +231,7 @@ export const fr: PortfolioCopy = {
   contact: {
     index: '05',
     heading: 'CV et contact',
-    cardTitle: 'Vous recrutez pour un stage coop ou un poste en génie logiciel\u00A0?',
+    cardTitle: 'Vous recrutez pour un stage coop ou un stage en logiciel à l’été 2027\u00A0?',
     intro:
       'Consultez mon CV en ligne, téléchargez une copie PDF ou contactez-moi directement par courriel ou LinkedIn. Disponible en français et en anglais.',
     emailLabel: 'Courriel',

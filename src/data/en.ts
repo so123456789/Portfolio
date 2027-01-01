@@ -47,7 +47,7 @@ export const en: PortfolioCopy = {
     statusShort: 'Software Developer Co-op · Transport Canada',
     summary:
       'Shipping production .NET 10, ASP.NET Core, Blazor, and PostgreSQL features—focused on legacy modernization, data integrity, and automated testing.',
-    availability: 'Currently at Transport Canada · Open to future co-op opportunities',
+    availability: 'Seeking a Summer 2027 co-op or internship',
     primaryCta: 'View Resume',
     downloadCta: 'Download PDF',
     secondaryCta: 'Get in Touch',
@@ -230,7 +230,7 @@ export const en: PortfolioCopy = {
   contact: {
     index: '05',
     heading: 'Resume & Contact',
-    cardTitle: 'Hiring for Software Engineering co-op or intern roles?',
+    cardTitle: 'Hiring for a Summer 2027 software co-op or internship?',
     intro:
       'Inspect my resume inline, download a PDF copy, or reach out directly via email or LinkedIn. Available in both English and French.',
     emailLabel: 'Email',

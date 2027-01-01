@@ -72,6 +72,7 @@ export const en: PortfolioCopy = {
     index: '02',
     heading: 'Flagship Projects',
     slotsBadge: '3 Standalone Slots',
+    slotPrefix: 'Slot',
     slotPreviewLabel: 'Architecture Preview',
     standaloneBadge: 'Standalone Repo',
     intro:
@@ -251,7 +252,7 @@ export const en: PortfolioCopy = {
     downloadLabel: 'Download PDF',
     fallbackTitle: 'Inline PDF preview unavailable',
     fallbackMessage:
-      'Your browser cannot display an embedded PDF here. Open the resume in a new tab or download the PDF copy below.',
+      'Your browser cannot display an embedded PDF here. Use the Open in new tab or Download PDF buttons above to view the resume.',
     iframeTitle: 'Souhayl Hersi resume PDF viewer',
     fileName: 'Souhayl_Hersi_Resume.pdf',
     pdfFile: 'Souhayl_Hersi_Resume.pdf',

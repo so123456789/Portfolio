@@ -208,8 +208,10 @@ html {
   background-color: var(--bg);
   color: var(--ink);
   scroll-behavior: smooth;
+  scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
   accent-color: var(--primary);
+  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -262,7 +264,6 @@ body::before {
       var(--glow-color),
       transparent 72%
     );
-    will-change: background;
   }
 }
 
@@ -562,6 +563,7 @@ a {
 dialog.resume-dialog {
   width: min(94vw, 960px);
   max-width: none;
+  max-height: min(90vh, 920px);
   max-height: min(90dvh, 920px);
   padding: 0;
   margin: auto;
@@ -620,6 +622,7 @@ dialog.resume-dialog::backdrop {
   background-color: rgb(0 0 0 / 0);
   overflow: hidden;
   overscroll-behavior: contain;
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   transition-property: background-color, display, overlay;
   transition-duration: var(--duration-med);
@@ -720,5 +723,41 @@ dialog.resume-dialog[open]::backdrop {
   .nav-indicator,
   .social-link {
     transition-duration: 0ms !important;
+  }
+}
+
+/* Windows / Microsoft Edge High Contrast Mode (forced-colors) */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .status-dot {
+    background-color: Highlight;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+
+  .btn-primary {
+    border: 2px solid Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .theme-seg-btn[aria-pressed='true'],
+  .lang-option.is-active {
+    border: 2px solid Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .rail-nav-link[aria-current='true'] {
+    color: Highlight;
+  }
+
+  .rail-nav-link[aria-current='true'] .nav-indicator {
+    background-color: Highlight;
   }
 }

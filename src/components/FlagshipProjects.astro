@@ -34,7 +34,7 @@ const locale = copy.locale;
             <div class="preview-left">
               <Icon name="layers" size={15} class="preview-icon" />
               <span class="mono preview-label">
-                SLOT {project.slotNumber} · {isLive ? copy.projects.standaloneBadge : copy.projects.slotPreviewLabel}
+                {copy.projects.slotPrefix} {project.slotNumber} · {isLive ? copy.projects.standaloneBadge : copy.projects.slotPreviewLabel}
               </span>
             </div>
             <div class="preview-badges">

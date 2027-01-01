@@ -56,42 +56,19 @@ const resumeUrl = withBase(copy.pdfFile);
   </header>
 
   <div class="modal-body">
-    <object
-      id="resume-pdf-object"
+    <iframe
+      id="resume-pdf-frame"
       data-pdf-src={resumeUrl}
-      type="application/pdf"
-      aria-label={copy.iframeTitle}
+      title={copy.iframeTitle}
       class="resume-pdf-viewer"
-    >
-      <div class="pdf-fallback">
-        <Icon name="document" size={28} class="fallback-icon" />
-        <h3 class="fallback-title">{copy.fallbackTitle}</h3>
-        <p class="fallback-text">{copy.fallbackMessage}</p>
-        <div class="fallback-actions">
-          <a
-            href={resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            <Icon name="external" size={15} />
-            <span>{copy.openNewTabLabel}</span>
-          </a>
-          <a
-            href={resumeUrl}
-            download={copy.fileName}
-            class="btn btn-secondary"
-          >
-            <Icon name="download" size={15} />
-            <span>{copy.downloadLabel}</span>
-          </a>
-        </div>
-      </div>
-    </object>
+    ></iframe>
   </div>
 
   <footer class="modal-footer">
-    <span class="mono footer-file">{copy.fileName}</span>
+    <div class="modal-footer-meta">
+      <span class="mono footer-file">{copy.fileName}</span>
+      <span class="footer-hint">{copy.fallbackMessage}</span>
+    </div>
     <form method="dialog">
       <button type="submit" class="btn btn-secondary modal-footer-close">
         {copy.closeButton}
@@ -191,9 +168,10 @@ const resumeUrl = withBase(copy.pdfFile);
 
   .modal-body {
     flex: 1 1 auto;
+    min-height: 60vh;
     min-height: 60dvh;
     background-color: var(--surface-lowest);
-    overflow: auto;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
   }
@@ -201,47 +179,11 @@ const resumeUrl = withBase(copy.pdfFile);
   .resume-pdf-viewer {
     width: 100%;
     flex: 1 1 auto;
+    min-height: 60vh;
     min-height: 60dvh;
     border: 0;
     display: block;
-  }
-
-  .pdf-fallback {
-    min-height: 44dvh;
-    padding: var(--space-8);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: var(--space-3);
-    color: var(--ink-secondary);
-  }
-
-  .fallback-icon {
-    color: var(--primary);
-  }
-
-  .fallback-title {
-    font-family: var(--font-display);
-    font-size: 1.12rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .fallback-text {
-    max-width: 46ch;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: var(--ink-muted);
-  }
-
-  .fallback-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-3);
-    padding-top: var(--space-2);
+    background-color: var(--surface-lowest);
   }
 
   .modal-footer {
@@ -257,12 +199,25 @@ const resumeUrl = withBase(copy.pdfFile);
     flex-shrink: 0;
   }
 
+  .modal-footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+  }
+
   .footer-file {
     font-size: 0.74rem;
-    color: var(--ink-muted);
+    color: var(--ink-secondary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .footer-hint {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--ink-muted);
   }
 
   .modal-footer-close {

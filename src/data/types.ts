@@ -127,6 +127,7 @@ export interface PortfolioCopy {
     index: string;
     heading: string;
     slotsBadge: string;
+    slotPrefix: string;
     slotPreviewLabel: string;
     standaloneBadge: string;
     intro: string;

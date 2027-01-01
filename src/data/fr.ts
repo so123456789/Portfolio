@@ -72,6 +72,7 @@ export const fr: PortfolioCopy = {
     index: '02',
     heading: 'Projets phares',
     slotsBadge: '3 dépôts indépendants',
+    slotPrefix: 'Emplacement',
     slotPreviewLabel: 'Aperçu d’architecture',
     standaloneBadge: 'Dépôt dédié',
     intro:
@@ -251,7 +252,7 @@ export const fr: PortfolioCopy = {
     downloadLabel: 'Télécharger le PDF',
     fallbackTitle: 'Aperçu PDF intégré indisponible',
     fallbackMessage:
-      'Votre navigateur ne peut pas afficher ce PDF directement ici. Ouvrez le CV dans un nouvel onglet ou téléchargez la copie PDF ci-dessous.',
+      'Votre navigateur ne peut pas afficher ce PDF directement ici. Utilisez les boutons Ouvrir dans un nouvel onglet ou Télécharger le PDF ci-dessus.',
     iframeTitle: 'Visionneuse PDF du CV de Souhayl Hersi',
     fileName: 'Souhayl_Hersi_Resume.pdf',
     pdfFile: 'Souhayl_Hersi_Resume.pdf',

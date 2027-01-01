@@ -212,6 +212,25 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       });
     });
 
+    const handleSystemSchemeChange = () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'light' || saved === 'dark') return;
+      } catch {
+        // Follow OS preference when storage is restricted
+      }
+      applyTheme(getSystemTheme(), false);
+    };
+
+    if (typeof darkMq.addEventListener === 'function') {
+      darkMq.addEventListener('change', handleSystemSchemeChange);
+    } else {
+      const legacyMq = darkMq as MediaQueryList & {
+        addListener?: (cb: (e: MediaQueryListEvent) => void) => void;
+      };
+      legacyMq.addListener?.(handleSystemSchemeChange);
+    }
+
     window.addEventListener('storage', (event) => {
       if (event.key !== STORAGE_KEY) return;
       if (event.newValue === 'light' || event.newValue === 'dark') {
@@ -232,15 +251,15 @@ const resumeUrl = withBase(copy.resumeModal.pdfFile);
       });
     });
 
-    // Native <dialog> Resume PDF Viewer
+    // Native <dialog> Resume PDF Viewer (lazy <iframe> avoids blank <object> bugs in Edge/Firefox/Safari)
     const dialog = document.getElementById('resume-dialog') as HTMLDialogElement | null;
-    const pdfObject = document.getElementById('resume-pdf-object') as HTMLObjectElement | null;
+    const pdfFrame = document.getElementById('resume-pdf-frame') as HTMLIFrameElement | null;
 
     if (dialog) {
       document.querySelectorAll<HTMLElement>('[data-open-resume]').forEach((trigger) => {
         trigger.addEventListener('click', () => {
-          if (pdfObject && !pdfObject.getAttribute('data') && pdfObject.dataset.pdfSrc) {
-            pdfObject.setAttribute('data', pdfObject.dataset.pdfSrc);
+          if (pdfFrame && !pdfFrame.getAttribute('src') && pdfFrame.dataset.pdfSrc) {
+            pdfFrame.src = pdfFrame.dataset.pdfSrc;
           }
           if (!dialog.open) {
             dialog.showModal();

@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../data/types';
+import { absoluteUrl, withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+}
+
+const { locale, title, description } = Astro.props;
+
+const enUrl = absoluteUrl('');
+const frUrl = absoluteUrl('fr/');
+const canonicalUrl = locale === 'fr' ? frUrl : enUrl;
+const faviconUrl = withBase('favicon.svg');
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#010F20" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_CA' : 'en_CA'} />
+    <meta property="og:locale:alternate" content={locale === 'fr' ? 'en_CA' : 'fr_CA'} />
+
+    <!-- Google Fonts: Mona Sans, Commissioner, Source Code Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Mona+Sans:wght@600;700&family=Source+Code+Pro:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-flash theme initialization (runs synchronously before first paint) -->
+    <script is:inline>
+      (function () {
+        var storageKey = 'theme';
+        var resolved = 'dark';
+        try {
+          var saved = localStorage.getItem(storageKey);
+          if (saved === 'light' || saved === 'dark') {
+            resolved = saved;
+          } else {
+            resolved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+        } catch (_err) {
+          resolved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
+        var csMeta = document.querySelector('meta[name="color-scheme"]');
+        if (csMeta) csMeta.setAttribute('content', resolved);
+        var tcMeta = document.querySelector('meta[name="theme-color"]');
+        if (tcMeta) tcMeta.setAttribute('content', resolved === 'dark' ? '#010F20' : '#F8F9FF');
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

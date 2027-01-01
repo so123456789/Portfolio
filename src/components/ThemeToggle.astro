@@ -1,0 +1,112 @@
+---
+import type { PortfolioCopy } from '../data/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  copy: PortfolioCopy['controls']['theme'];
+  variant?: 'segmented' | 'compact';
+}
+
+const { copy, variant = 'segmented' } = Astro.props;
+---
+
+{variant === 'segmented' ? (
+  <div class="theme-segmented" role="group" aria-label={copy.groupLabel}>
+    <button
+      type="button"
+      class="theme-seg-btn"
+      data-theme-set="dark"
+      data-theme-option="dark"
+      aria-pressed="true"
+      aria-label={copy.switchToDark}
+    >
+      <Icon name="moon" size={14} />
+      <span>{copy.dark}</span>
+    </button>
+    <button
+      type="button"
+      class="theme-seg-btn"
+      data-theme-set="light"
+      data-theme-option="light"
+      aria-pressed="false"
+      aria-label={copy.switchToLight}
+    >
+      <Icon name="sun" size={14} />
+      <span>{copy.light}</span>
+    </button>
+  </div>
+) : (
+  <button
+    type="button"
+    class="theme-compact-btn"
+    data-theme-cycle
+    aria-label={copy.groupLabel}
+    data-label-to-dark={copy.switchToDark}
+    data-label-to-light={copy.switchToLight}
+    aria-pressed="true"
+  >
+    <span class="theme-icon-sun" aria-hidden="true">
+      <Icon name="sun" size={16} />
+    </span>
+    <span class="theme-icon-moon" aria-hidden="true">
+      <Icon name="moon" size={16} />
+    </span>
+  </button>
+)}
+
+<style>
+  .theme-segmented {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    gap: 2px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-low);
+    border: 1px solid var(--border);
+  }
+
+  .theme-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.6rem;
+    border: 0;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-state),
+      color var(--duration-fast) var(--ease-state);
+  }
+
+  .theme-seg-btn:hover {
+    color: var(--ink);
+  }
+
+  .theme-compact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    padding: 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: var(--surface-low);
+    color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color var(--duration-fast) var(--ease-state),
+      border-color var(--duration-fast) var(--ease-state),
+      color var(--duration-fast) var(--ease-state);
+  }
+
+  .theme-compact-btn:hover {
+    background-color: var(--surface);
+    border-color: var(--border-strong);
+  }
+</style>

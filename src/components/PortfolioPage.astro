@@ -1,0 +1,534 @@
+---
+import type { PortfolioCopy } from '../data/types';
+import { flagshipProjects } from '../data/projects';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MobileHeader from './MobileHeader.astro';
+import SidebarNav from './SidebarNav.astro';
+import FlagshipProjects from './FlagshipProjects.astro';
+import ExperienceSection from './ExperienceSection.astro';
+import EducationToolkit from './EducationToolkit.astro';
+import ResumeModal from './ResumeModal.astro';
+import Icon from './Icon.astro';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  copy: PortfolioCopy;
+}
+
+const { copy } = Astro.props;
+const resumeUrl = withBase(copy.resumeModal.pdfFile);
+---
+
+<BaseLayout
+  locale={copy.locale}
+  title={copy.meta.title}
+  description={copy.meta.description}
+>
+  <a href="#main-content" class="skip-link">{copy.skipLink}</a>
+
+  <MobileHeader copy={copy} />
+
+  <div class="page-shell">
+    <SidebarNav copy={copy} />
+
+    <main id="main-content" class="main-column">
+      <!-- 01 — About -->
+      <section id="about" class="section-block" aria-labelledby="about-heading">
+        <header class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">{copy.about.index}</span>
+            <h2 id="about-heading" class="section-heading">{copy.about.heading}</h2>
+          </div>
+        </header>
+
+        <p class="about-lead">{copy.about.lead}</p>
+
+        <div class="about-paragraphs">
+          {copy.about.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+
+        <dl class="highlight-strip">
+          {copy.about.highlights.map((item) => (
+            <div class="highlight-card">
+              <dt class="highlight-label mono">{item.label}</dt>
+              <dd class="highlight-value">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <!-- 02 — Flagship Projects -->
+      <FlagshipProjects copy={copy} projects={flagshipProjects} />
+
+      <!-- 03 — Experience -->
+      <ExperienceSection copy={copy.experience} />
+
+      <!-- 04 — Education & Technical Toolkit -->
+      <EducationToolkit education={copy.education} toolkit={copy.toolkit} />
+
+      <!-- 05 — Resume & Contact Footer -->
+      <section id="resume" class="section-block contact-section" aria-labelledby="resume-heading">
+        <header class="section-header">
+          <div class="section-title-group">
+            <span class="section-index">{copy.contact.index}</span>
+            <h2 id="resume-heading" class="section-heading">{copy.contact.heading}</h2>
+          </div>
+        </header>
+
+        <div class="contact-card">
+          <div class="contact-copy">
+            <h3 class="contact-title">{copy.contact.cardTitle}</h3>
+            <p class="contact-intro">{copy.contact.intro}</p>
+          </div>
+
+          <div class="contact-ctas">
+            <button type="button" class="btn btn-primary" data-open-resume>
+              <Icon name="document" size={16} />
+              <span>{copy.hero.primaryCta}</span>
+            </button>
+            <a
+              href={resumeUrl}
+              download={copy.resumeModal.fileName}
+              class="btn btn-secondary"
+            >
+              <Icon name="download" size={16} />
+              <span>{copy.hero.downloadCta}</span>
+            </a>
+            <a href={copy.contact.links.mailto} class="btn btn-ghost">
+              <Icon name="mail" size={16} />
+              <span>{copy.hero.secondaryCta}</span>
+            </a>
+          </div>
+
+          <div class="contact-links-row">
+            <a href={copy.contact.links.mailto} class="contact-meta-link mono">
+              <Icon name="mail" size={14} />
+              <span>{copy.contact.links.email}</span>
+            </a>
+            <span class="contact-dot" aria-hidden="true">·</span>
+            <a
+              href={copy.contact.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-meta-link mono"
+            >
+              <Icon name="linkedin" size={14} />
+              <span>linkedin.com/in/souhaylhersi</span>
+            </a>
+            <span class="contact-dot" aria-hidden="true">·</span>
+            <a
+              href={copy.contact.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-meta-link mono"
+            >
+              <Icon name="github" size={14} />
+              <span>github.com/so123456789</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-left">
+            <span class="mono">{copy.footer.copyright}</span>
+            <span class="contact-dot" aria-hidden="true">·</span>
+            <span>{copy.footer.builtWith}</span>
+          </div>
+          <a href="#top" class="back-to-top mono">
+            <span>{copy.footer.backToTop}</span>
+            <Icon name="arrowUp" size={13} />
+          </a>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <ResumeModal copy={copy.resumeModal} />
+
+  <script>
+    const STORAGE_KEY = 'theme';
+    const root = document.documentElement;
+    const csMeta = document.querySelector('meta[name="color-scheme"]');
+    const tcMeta = document.querySelector('meta[name="theme-color"]');
+    const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function getSystemTheme(): 'light' | 'dark' {
+      return darkMq.matches ? 'dark' : 'light';
+    }
+
+    function getActiveTheme(): 'light' | 'dark' {
+      const attr = root.getAttribute('data-theme');
+      if (attr === 'light' || attr === 'dark') return attr;
+      return getSystemTheme();
+    }
+
+    function syncThemeControls(theme: 'light' | 'dark') {
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((btn) => {
+        const isCurrent = btn.dataset.themeSet === theme;
+        btn.setAttribute('aria-pressed', String(isCurrent));
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-cycle]').forEach((btn) => {
+        const isDark = theme === 'dark';
+        btn.setAttribute('aria-pressed', String(isDark));
+        const nextLabel = isDark ? btn.dataset.labelToLight : btn.dataset.labelToDark;
+        if (nextLabel) btn.setAttribute('aria-label', nextLabel);
+      });
+    }
+
+    function applyTheme(theme: 'light' | 'dark', persist = true) {
+      root.setAttribute('data-theme', theme);
+      if (csMeta) csMeta.setAttribute('content', theme);
+      if (tcMeta) tcMeta.setAttribute('content', theme === 'dark' ? '#010F20' : '#F8F9FF');
+      syncThemeControls(theme);
+
+      if (persist) {
+        try {
+          if (theme === getSystemTheme()) {
+            localStorage.removeItem(STORAGE_KEY);
+          } else {
+            localStorage.setItem(STORAGE_KEY, theme);
+          }
+        } catch {
+          // Ignore restricted storage contexts
+        }
+      }
+    }
+
+    syncThemeControls(getActiveTheme());
+
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.themeSet === 'light' ? 'light' : 'dark';
+        applyTheme(next, true);
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-cycle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = getActiveTheme() === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+      });
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== STORAGE_KEY) return;
+      if (event.newValue === 'light' || event.newValue === 'dark') {
+        applyTheme(event.newValue, false);
+      } else {
+        applyTheme(getSystemTheme(), false);
+      }
+    });
+
+    // Preserve active section hash across EN <-> FR navigation
+    document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.location.hash) {
+          const url = new URL(link.href, window.location.origin);
+          url.hash = window.location.hash;
+          link.href = url.pathname + url.search + url.hash;
+        }
+      });
+    });
+
+    // Native <dialog> Resume PDF Viewer
+    const dialog = document.getElementById('resume-dialog') as HTMLDialogElement | null;
+    const pdfObject = document.getElementById('resume-pdf-object') as HTMLObjectElement | null;
+
+    if (dialog) {
+      document.querySelectorAll<HTMLElement>('[data-open-resume]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          if (pdfObject && !pdfObject.getAttribute('data') && pdfObject.dataset.pdfSrc) {
+            pdfObject.setAttribute('data', pdfObject.dataset.pdfSrc);
+          }
+          if (!dialog.open) {
+            dialog.showModal();
+          }
+        });
+      });
+
+      dialog.addEventListener('close', () => {
+        dialog.returnValue = '';
+      });
+
+      // Fallback light-dismiss for Safari (which lacks closedby="any")
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e: PointerEvent, el: HTMLDialogElement) => {
+          const r = el.getBoundingClientRect();
+          return (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          );
+        };
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e, dialog);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e, dialog)) dialog.close();
+          pressedOutside = false;
+        });
+      }
+    }
+
+    // IntersectionObserver scroll-spy for desktop sidebar nav
+    const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]'));
+    const sections = spyLinks
+      .map((link) => document.getElementById(link.dataset.spyLink ?? ''))
+      .filter((el): el is HTMLElement => el !== null);
+
+    function setActiveLink(id: string) {
+      spyLinks.forEach((link) => {
+        if (link.dataset.spyLink === id) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    if (sections.length > 0 && 'IntersectionObserver' in window) {
+      const ratios = new Map<string, number>();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+          });
+          let bestId = '';
+          let bestRatio = 0;
+          ratios.forEach((ratio, id) => {
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              bestId = id;
+            }
+          });
+          if (bestId) setActiveLink(bestId);
+        },
+        {
+          rootMargin: '-18% 0px -48% 0px',
+          threshold: [0, 0.15, 0.35, 0.6, 0.85, 1],
+        }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    }
+
+    spyLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const id = link.dataset.spyLink;
+        if (id) setActiveLink(id);
+      });
+    });
+
+    // Subtle desktop ambient pointer-reactive radial glow
+    const finePointer = window.matchMedia('(pointer: fine)');
+    const noReducedMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    if (finePointer.matches && noReducedMotion.matches) {
+      let rafId = 0;
+      let gx = 0;
+      let gy = 0;
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          gx = e.clientX;
+          gy = e.clientY;
+          if (!rafId) {
+            rafId = window.requestAnimationFrame(() => {
+              root.style.setProperty('--glow-x', `${gx}px`);
+              root.style.setProperty('--glow-y', `${gy}px`);
+              rafId = 0;
+            });
+          }
+        },
+        { passive: true }
+      );
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .about-lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.12rem, 1.02rem + 0.35vw, 1.28rem);
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    max-width: 58ch;
+    text-wrap: pretty;
+  }
+
+  .about-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 64ch;
+  }
+
+  .about-paragraphs p {
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+    text-wrap: pretty;
+  }
+
+  .highlight-strip {
+    margin: var(--space-2) 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 640px) {
+    .highlight-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .highlight-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-low);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .highlight-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--primary);
+    letter-spacing: 0.02em;
+  }
+
+  .highlight-value {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* Contact & Footer */
+  .contact-card {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-low);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 639px) {
+    .contact-card {
+      padding: var(--space-5);
+    }
+  }
+
+  .contact-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 56ch;
+  }
+
+  .contact-title {
+    font-family: var(--font-display);
+    font-size: 1.22rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .contact-intro {
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    text-wrap: pretty;
+  }
+
+  .contact-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .contact-links-row {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .contact-meta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color var(--duration-fast) var(--ease-state);
+  }
+
+  .contact-meta-link:hover {
+    color: var(--primary);
+  }
+
+  .contact-dot {
+    color: var(--border-strong);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 639px) {
+    .contact-links-row .contact-dot {
+      display: none;
+    }
+    .contact-links-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-state);
+  }
+
+  .back-to-top:hover {
+    color: var(--primary);
+  }
+</style>

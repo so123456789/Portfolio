@@ -1,0 +1,84 @@
+---
+import type { Locale, PortfolioCopy } from '../data/types';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  locale: Locale;
+  copy: PortfolioCopy['controls']['language'];
+  compact?: boolean;
+}
+
+const { locale, copy, compact = false } = Astro.props;
+const enHref = withBase('');
+const frHref = withBase('fr/');
+---
+
+<nav class:list={['lang-switch', { 'is-compact': compact }]} aria-label={copy.groupLabel}>
+  <a
+    href={enHref}
+    hreflang="en"
+    lang="en"
+    class:list={['lang-option', { 'is-active': locale === 'en' }]}
+    aria-current={locale === 'en' ? 'page' : undefined}
+    data-lang-link
+  >
+    {copy.en}
+  </a>
+  <a
+    href={frHref}
+    hreflang="fr"
+    lang="fr"
+    class:list={['lang-option', { 'is-active': locale === 'fr' }]}
+    aria-current={locale === 'fr' ? 'page' : undefined}
+    data-lang-link
+  >
+    {copy.fr}
+  </a>
+</nav>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    gap: 2px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-low);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .lang-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.15rem;
+    padding: 0.3rem 0.55rem;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--ink-muted);
+    transition:
+      background-color var(--duration-fast) var(--ease-state),
+      color var(--duration-fast) var(--ease-state);
+  }
+
+  .lang-option:hover {
+    color: var(--ink);
+  }
+
+  .lang-option.is-active {
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .lang-switch.is-compact .lang-option {
+    min-width: 1.95rem;
+    padding: 0.28rem 0.42rem;
+    font-size: 0.72rem;
+  }
+</style>

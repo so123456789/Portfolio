@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
 const DEFAULT_SITE = 'https://so123456789.github.io';
-const DEFAULT_BASE = '/SouhaylHersi_Portfolio';
+const DEFAULT_BASE = '/';
 
 function resolveCustomDomain() {
   const envDomain = process.env.CUSTOM_DOMAIN?.trim();

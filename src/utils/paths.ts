@@ -1,5 +1,5 @@
 /**
- * Prefix an internal path with Astro's configured `base` (`/SouhaylHersi_Portfolio/` or `/`).
+ * Prefix an internal path with Astro's configured `base` (`/` by default).
  * Guarantees zero double slashes for root (`''` or `'/'`), sub-routes (`'fr/'`), and static
  * assets (`'images/image_SH.jpeg'`, `'Souhayl_Hersi_Resume.pdf'`, `'og-en.png'`, `'favicon.svg'`).
  */
